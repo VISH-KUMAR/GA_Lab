@@ -1,23 +1,18 @@
-import { validateModel } from "./dataChecker/index.js";
-import { createDrawing } from "./renderer/index.js";
-import { renderCanvas } from "./renderer/draw.js";
-import { drawingToSvg } from "./renderer/svg.js";
+import { checkModel } from "./dataChecker/index.js";
+import { formGA } from "./GAHandler/index.js";
+import { renderGA, toSvg } from "./renderGA/index.js";
 
-const canvas = document.querySelector("#drawing-canvas");
-const fileInput = document.querySelector("#file-input");
-const sampleButton = document.querySelector("#sample-button");
-const exportButton = document.querySelector("#export-button");
-const modelName = document.querySelector("#model-name");
-const validation = document.querySelector("#validation");
-const emptyState = document.querySelector("#empty-state");
-let activeDrawing;
-let activeModel;
+const canvas = document.querySelector("#sheet");
+const status = document.querySelector("#status");
+const issues = document.querySelector("#issues");
+const input = document.querySelector("#model-file");
+const download = document.querySelector("#download-svg");
+let currentGAObj;
 
-async function loadSample() {
-  setMessage("Loading sample data…");
+async function loadDefaultModel() {
   try {
-    const response = await fetch("/data/fr-01.json");
-    if (!response.ok) throw new Error("The sample model could not be loaded.");
+    const response = await fetch("./data/fr-01.json");
+    if (!response.ok) throw new Error(`Could not load example model (${response.status}).`);
     loadModel(await response.json());
   } catch (error) {
     showError(error.message);
@@ -25,77 +20,60 @@ async function loadSample() {
 }
 
 function loadModel(model) {
-  const result = validateModel(model);
+  const result = checkModel(model);
   if (result.errors.length) {
-    showError(result.errors[0], result.errors.length > 1 ? ` (+${result.errors.length - 1} more)` : "");
+    showError(result.errors.join(" "));
     return;
   }
 
-  activeModel = model;
-  activeDrawing = createDrawing(model);
-  modelName.textContent = model.id;
-  document.querySelector("#member-count").textContent = model.elements.length;
-  document.querySelector("#grid-count").textContent = model.grids.x.length + model.grids.y.length;
-  document.querySelector("#type-count").textContent = new Set(model.elements.map((element) => element.type)).size;
-  exportButton.disabled = false;
-  emptyState.hidden = true;
-  resizeCanvas();
+  currentGAObj = formGA(model, result.warnings);
+  renderGA(canvas, currentGAObj);
+  document.querySelector("#model-id").textContent = model.id;
+  status.textContent = `${model.id} · ${model.elements.length} elements · ${currentGAObj.pageData.sheet.text} at ${currentGAObj.pageData.scale.text}`;
+  renderWarnings(result.warnings);
+  download.disabled = false;
+}
 
-  if (result.warnings.length) {
-    setMessage(result.warnings[0], "warning");
-  } else {
-    setMessage("Model checked · ready to export");
+function renderWarnings(warnings) {
+  issues.replaceChildren();
+  for (const warning of warnings) {
+    const item = document.createElement("li");
+    item.textContent = warning;
+    issues.append(item);
   }
+  document.querySelector("#warning-panel").hidden = warnings.length === 0;
 }
 
-function showError(message, extra = "") {
-  activeDrawing = null;
-  activeModel = null;
-  exportButton.disabled = true;
-  modelName.textContent = "No valid model";
-  document.querySelector("#member-count").textContent = "—";
-  document.querySelector("#grid-count").textContent = "—";
-  document.querySelector("#type-count").textContent = "—";
-  emptyState.hidden = false;
-  setMessage(`${message}${extra}`, "error");
+function showError(message) {
+  currentGAObj = undefined;
+  status.textContent = "Model could not be drawn";
+  renderWarnings([message]);
+  download.disabled = true;
 }
 
-function setMessage(message, state = "") {
-  validation.className = `validation${state ? ` ${state}` : ""}`;
-  validation.lastElementChild.textContent = message;
-}
-
-function resizeCanvas() {
-  if (activeDrawing) renderCanvas(canvas, activeDrawing);
-}
-
-fileInput.addEventListener("change", async (event) => {
-  const [file] = event.target.files || [];
+input.addEventListener("change", async (event) => {
+  const file = event.target.files?.[0];
   if (!file) return;
   try {
     loadModel(JSON.parse(await file.text()));
   } catch (error) {
-    showError(error instanceof SyntaxError ? "The selected file is not valid JSON." : error.message);
+    showError(`Invalid JSON: ${error.message}`);
   }
-  fileInput.value = "";
 });
 
-sampleButton.addEventListener("click", loadSample);
-exportButton.addEventListener("click", () => {
-  if (!activeDrawing || !activeModel) return;
-  const svg = drawingToSvg(activeDrawing);
-  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `${activeModel.id}-GA.svg`;
-  link.click();
+download.addEventListener("click", () => {
+  if (!currentGAObj) return;
+  const blob = new Blob([toSvg(currentGAObj)], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `${currentGAObj.modelId}-general-arrangement.svg`;
+  anchor.click();
   URL.revokeObjectURL(url);
 });
 
-if ("ResizeObserver" in window) {
-  new ResizeObserver(resizeCanvas).observe(canvas);
-} else {
-  window.addEventListener("resize", resizeCanvas);
-}
+new ResizeObserver(() => {
+  if (currentGAObj) renderGA(canvas, currentGAObj);
+}).observe(canvas);
 
-loadSample();
+loadDefaultModel();

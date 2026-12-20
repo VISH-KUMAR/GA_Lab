@@ -1,11 +1,12 @@
 {
-  "name": "ga-drawing-studio",
-  "version": "1.0.0",
+  "name": "raycast-to-general-arrangement",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "test:data-checker": "node --test tests/dataChecker.test.js",
+    "test:ga-handler": "node --test tests/gaHandler.test.js",
+    "test:modules": "node --test tests/dataChecker.test.js tests/gaHandler.test.js"
   }
 }

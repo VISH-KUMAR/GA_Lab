@@ -1,0 +1,3118 @@
+{
+    "kind": "GAObj",
+    "version": 1,
+    "modelId": "FR-01",
+    "dimension": {
+        "width": 420,
+        "height": 297
+    },
+    "pageData": {
+        "heading": {
+            "text": "GENERAL ARRANGEMENT",
+            "props": {
+                "x": 300,
+                "y": 258.5,
+                "height": 2.5,
+                "weight": "bold"
+            }
+        },
+        "id": {
+            "text": "FR-01",
+            "props": {
+                "x": 300,
+                "y": 266,
+                "height": 2.2
+            }
+        },
+        "scale": {
+            "text": "1:100",
+            "props": {
+                "x": 362,
+                "y": 266,
+                "height": 2
+            }
+        },
+        "model": {
+            "id": "FR-01",
+            "name": "FR-01",
+            "heading": {
+                "text": "FRAMING PLAN + GRID ELEVATION",
+                "props": {
+                    "x": 16,
+                    "y": 20,
+                    "height": 3.2,
+                    "weight": "bold"
+                }
+            },
+            "subtitle": {
+                "text": "ORTHOGRAPHIC GENERAL ARRANGEMENT  /  PRECAST CONCRETE",
+                "props": {
+                    "x": 16,
+                    "y": 26,
+                    "height": 2.1,
+                    "color": "#68777f"
+                }
+            }
+        },
+        "date": {
+            "text": "2026-12-18",
+            "props": {
+                "x": 300,
+                "y": 275,
+                "height": 2
+            }
+        },
+        "sheet": {
+            "text": "A3",
+            "props": {
+                "x": 362,
+                "y": 275,
+                "height": 2
+            }
+        },
+        "orientation": "landscape",
+        "units": "mm",
+        "margins": {
+            "top": 10,
+            "right": 10,
+            "bottom": 10,
+            "left": 10,
+            "units": "mm"
+        },
+        "frame": {
+            "x": 10,
+            "y": 10,
+            "width": 400,
+            "height": 277
+        },
+        "titleBlock": {
+            "x": 297,
+            "y": 253,
+            "width": 103,
+            "height": 25,
+            "dividerX": 359,
+            "horizontalRules": [
+                261,
+                269
+            ]
+        }
+    },
+    "topProjection": {
+        "grids": [
+            {
+                "id": "top:x:A",
+                "viewId": "top",
+                "axis": "x",
+                "name": "A",
+                "at": 0,
+                "start": {
+                    "x": 62,
+                    "y": 48
+                },
+                "end": {
+                    "x": 62,
+                    "y": 123
+                },
+                "bubble": {
+                    "x": 62,
+                    "y": 44.5
+                }
+            },
+            {
+                "id": "top:x:B",
+                "viewId": "top",
+                "axis": "x",
+                "name": "B",
+                "at": 6000,
+                "start": {
+                    "x": 122,
+                    "y": 48
+                },
+                "end": {
+                    "x": 122,
+                    "y": 123
+                },
+                "bubble": {
+                    "x": 122,
+                    "y": 44.5
+                }
+            },
+            {
+                "id": "top:x:C",
+                "viewId": "top",
+                "axis": "x",
+                "name": "C",
+                "at": 12000,
+                "start": {
+                    "x": 182,
+                    "y": 48
+                },
+                "end": {
+                    "x": 182,
+                    "y": 123
+                },
+                "bubble": {
+                    "x": 182,
+                    "y": 44.5
+                }
+            },
+            {
+                "id": "top:y:1",
+                "viewId": "top",
+                "axis": "y",
+                "name": "1",
+                "at": 0,
+                "start": {
+                    "x": 60,
+                    "y": 121
+                },
+                "end": {
+                    "x": 184,
+                    "y": 121
+                },
+                "bubble": {
+                    "x": 54,
+                    "y": 121
+                }
+            },
+            {
+                "id": "top:y:2",
+                "viewId": "top",
+                "axis": "y",
+                "name": "2",
+                "at": 7200,
+                "start": {
+                    "x": 60,
+                    "y": 49
+                },
+                "end": {
+                    "x": 184,
+                    "y": 49
+                },
+                "bubble": {
+                    "x": 54,
+                    "y": 49
+                }
+            }
+        ],
+        "annotations": [
+            {
+                "id": "top:x:A:bubble",
+                "viewId": "top",
+                "kind": "gridBubble",
+                "text": "A",
+                "props": {
+                    "x": 62,
+                    "y": 44.5,
+                    "radius": 2.5,
+                    "textHeight": 2.1
+                }
+            },
+            {
+                "id": "top:x:B:bubble",
+                "viewId": "top",
+                "kind": "gridBubble",
+                "text": "B",
+                "props": {
+                    "x": 122,
+                    "y": 44.5,
+                    "radius": 2.5,
+                    "textHeight": 2.1
+                }
+            },
+            {
+                "id": "top:x:C:bubble",
+                "viewId": "top",
+                "kind": "gridBubble",
+                "text": "C",
+                "props": {
+                    "x": 182,
+                    "y": 44.5,
+                    "radius": 2.5,
+                    "textHeight": 2.1
+                }
+            },
+            {
+                "id": "top:y:1:bubble",
+                "viewId": "top",
+                "kind": "gridBubble",
+                "text": "1",
+                "props": {
+                    "x": 54,
+                    "y": 121,
+                    "radius": 2.5,
+                    "textHeight": 2.1
+                }
+            },
+            {
+                "id": "top:y:2:bubble",
+                "viewId": "top",
+                "kind": "gridBubble",
+                "text": "2",
+                "props": {
+                    "x": 54,
+                    "y": 49,
+                    "radius": 2.5,
+                    "textHeight": 2.1
+                }
+            },
+            {
+                "id": "top:title",
+                "viewId": "top",
+                "kind": "viewTitle",
+                "text": "01  PLAN  /  LOOKING DOWN",
+                "props": {
+                    "x": 62,
+                    "y": 36,
+                    "height": 2.5,
+                    "weight": "bold"
+                }
+            },
+            {
+                "id": "top:COL-01:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "C1",
+                "props": {
+                    "x": 68,
+                    "y": 118,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:COL-02:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "C1",
+                "props": {
+                    "x": 128,
+                    "y": 118,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:COL-03:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "C1",
+                "props": {
+                    "x": 188,
+                    "y": 118,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:COL-04:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "C1",
+                "props": {
+                    "x": 68,
+                    "y": 52,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:COL-05:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "C1",
+                "props": {
+                    "x": 128,
+                    "y": 52,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:COL-06:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "C1",
+                "props": {
+                    "x": 187.5,
+                    "y": 52,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:BM-01:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "B1",
+                "props": {
+                    "x": 68,
+                    "y": 85,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:BM-02:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "B1",
+                "props": {
+                    "x": 128,
+                    "y": 85,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:BM-03:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "B1",
+                "props": {
+                    "x": 188,
+                    "y": 85,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:DT-01:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "DT1",
+                "props": {
+                    "x": 92,
+                    "y": 109,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:DT-02:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "DT1 x2",
+                "props": {
+                    "x": 92,
+                    "y": 83,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:DT-03:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "DT1",
+                "props": {
+                    "x": 92,
+                    "y": 61,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:DT-04:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "DT1",
+                "props": {
+                    "x": 152,
+                    "y": 109,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:DT-05:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "DT1",
+                "props": {
+                    "x": 151.5,
+                    "y": 85,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:DT-06:piece-mark",
+                "viewId": "top",
+                "kind": "pieceMark",
+                "text": "DT1",
+                "props": {
+                    "x": 152,
+                    "y": 61,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:dim:x:A-B",
+                "viewId": "top",
+                "kind": "dimension",
+                "text": "A-B  6 000",
+                "props": {
+                    "start": {
+                        "x": 62,
+                        "y": 130
+                    },
+                    "end": {
+                        "x": 122,
+                        "y": 130
+                    },
+                    "x": 92,
+                    "y": 128.7,
+                    "height": 2,
+                    "direction": "x",
+                    "dimensionKind": "chain",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:dim:x:B-C",
+                "viewId": "top",
+                "kind": "dimension",
+                "text": "B-C  6 000",
+                "props": {
+                    "start": {
+                        "x": 122,
+                        "y": 130
+                    },
+                    "end": {
+                        "x": 182,
+                        "y": 130
+                    },
+                    "x": 152,
+                    "y": 128.7,
+                    "height": 2,
+                    "direction": "x",
+                    "dimensionKind": "chain",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:dim:x:overall",
+                "viewId": "top",
+                "kind": "dimension",
+                "text": "12 000",
+                "props": {
+                    "start": {
+                        "x": 62,
+                        "y": 137
+                    },
+                    "end": {
+                        "x": 182,
+                        "y": 137
+                    },
+                    "x": 122,
+                    "y": 135.7,
+                    "height": 2,
+                    "direction": "x",
+                    "dimensionKind": "overall",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:dim:y:1-2",
+                "viewId": "top",
+                "kind": "dimension",
+                "text": "1-2  7 200",
+                "props": {
+                    "start": {
+                        "x": 200,
+                        "y": 121
+                    },
+                    "end": {
+                        "x": 200,
+                        "y": 49
+                    },
+                    "x": 204.5,
+                    "y": 85,
+                    "height": 2,
+                    "direction": "y",
+                    "dimensionKind": "chain",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:dim:y:overall",
+                "viewId": "top",
+                "kind": "dimension",
+                "text": "7 200",
+                "props": {
+                    "start": {
+                        "x": 225,
+                        "y": 49
+                    },
+                    "end": {
+                        "x": 225,
+                        "y": 121
+                    },
+                    "x": 229,
+                    "y": 85,
+                    "height": 2,
+                    "direction": "y",
+                    "dimensionKind": "overall",
+                    "background": true
+                }
+            },
+            {
+                "id": "top:dimensions-unit-note",
+                "viewId": "top",
+                "kind": "note",
+                "text": "DIMENSIONS IN mm",
+                "props": {
+                    "x": 62,
+                    "y": 145,
+                    "height": 1.8
+                }
+            }
+        ],
+        "elements": [
+            {
+                "id": "COL-01",
+                "name": "column",
+                "mark": "C1",
+                "viewId": "top",
+                "props": {
+                    "x": 60,
+                    "y": 119,
+                    "width": 4,
+                    "height": 4,
+                    "rotation": {
+                        "pivot": {
+                            "x": 62,
+                            "y": 121
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            -200,
+                            -200,
+                            0
+                        ],
+                        "max": [
+                            200,
+                            200,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": 0,
+                        "max": 4500
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 62.2,
+                                "y": 119
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 123
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 123
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 123
+                            },
+                            "end": {
+                                "x": 60,
+                                "y": 119
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 64,
+                                "y": 123
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 121
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 64,
+                                "y": 121
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 68,
+                        "y": 118
+                    },
+                    "label": "C1"
+                }
+            },
+            {
+                "id": "COL-02",
+                "name": "column",
+                "mark": "C1",
+                "viewId": "top",
+                "props": {
+                    "x": 120,
+                    "y": 119,
+                    "width": 4,
+                    "height": 4,
+                    "rotation": {
+                        "pivot": {
+                            "x": 122,
+                            "y": 121
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            5800,
+                            -200,
+                            0
+                        ],
+                        "max": [
+                            6200,
+                            200,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": 0,
+                        "max": 4500
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 121.8,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 122.2,
+                                "y": 119
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 123
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 123
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 123
+                            },
+                            "end": {
+                                "x": 120,
+                                "y": 121
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 121
+                            },
+                            "end": {
+                                "x": 120,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 124,
+                                "y": 123
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 121
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 124,
+                                "y": 121
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 128,
+                        "y": 118
+                    },
+                    "label": "C1"
+                }
+            },
+            {
+                "id": "COL-03",
+                "name": "column",
+                "mark": "C1",
+                "viewId": "top",
+                "props": {
+                    "x": 180,
+                    "y": 119,
+                    "width": 4,
+                    "height": 4,
+                    "rotation": {
+                        "pivot": {
+                            "x": 182,
+                            "y": 121
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            11800,
+                            -200,
+                            0
+                        ],
+                        "max": [
+                            12200,
+                            200,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": 0,
+                        "max": 4500
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 181.8,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 184,
+                                "y": 119
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 123
+                            },
+                            "end": {
+                                "x": 184,
+                                "y": 123
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 123
+                            },
+                            "end": {
+                                "x": 180,
+                                "y": 121
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 121
+                            },
+                            "end": {
+                                "x": 180,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 184,
+                                "y": 123
+                            },
+                            "end": {
+                                "x": 184,
+                                "y": 119
+                            },
+                            "visibility": "visible"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 188,
+                        "y": 118
+                    },
+                    "label": "C1"
+                }
+            },
+            {
+                "id": "COL-04",
+                "name": "column",
+                "mark": "C1",
+                "viewId": "top",
+                "props": {
+                    "x": 60,
+                    "y": 47,
+                    "width": 4,
+                    "height": 4,
+                    "rotation": {
+                        "pivot": {
+                            "x": 62,
+                            "y": 49
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            -200,
+                            7000,
+                            0
+                        ],
+                        "max": [
+                            200,
+                            7400,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": 0,
+                        "max": 4500
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 47
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 47
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 62.2,
+                                "y": 51
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 60,
+                                "y": 47
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 64,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 49
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 64,
+                                "y": 49
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 47
+                            },
+                            "visibility": "visible"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 68,
+                        "y": 52
+                    },
+                    "label": "C1"
+                }
+            },
+            {
+                "id": "COL-05",
+                "name": "column",
+                "mark": "C1",
+                "viewId": "top",
+                "props": {
+                    "x": 120,
+                    "y": 47,
+                    "width": 4,
+                    "height": 4,
+                    "rotation": {
+                        "pivot": {
+                            "x": 122,
+                            "y": 49
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            5800,
+                            7000,
+                            0
+                        ],
+                        "max": [
+                            6200,
+                            7400,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": 0,
+                        "max": 4500
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 47
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 47
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 121.8,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 122.2,
+                                "y": 51
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 120,
+                                "y": 49
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 49
+                            },
+                            "end": {
+                                "x": 120,
+                                "y": 47
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 124,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 49
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 124,
+                                "y": 49
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 47
+                            },
+                            "visibility": "visible"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 128,
+                        "y": 52
+                    },
+                    "label": "C1"
+                }
+            },
+            {
+                "id": "COL-06",
+                "name": "column",
+                "mark": "C1",
+                "viewId": "top",
+                "props": {
+                    "x": 179.5,
+                    "y": 47,
+                    "width": 4,
+                    "height": 4,
+                    "rotation": {
+                        "pivot": {
+                            "x": 181.5,
+                            "y": 49
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            11750,
+                            7000,
+                            0
+                        ],
+                        "max": [
+                            12150,
+                            7400,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": 0,
+                        "max": 4500
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 179.5,
+                                "y": 47
+                            },
+                            "end": {
+                                "x": 183.5,
+                                "y": 47
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 179.5,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 181.8,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 183.5,
+                                "y": 51
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 179.5,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 179.5,
+                                "y": 49
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 179.5,
+                                "y": 49
+                            },
+                            "end": {
+                                "x": 179.5,
+                                "y": 47
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 183.5,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 183.5,
+                                "y": 47
+                            },
+                            "visibility": "visible"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 187.5,
+                        "y": 52
+                    },
+                    "label": "C1"
+                }
+            },
+            {
+                "id": "BM-01",
+                "name": "beam",
+                "mark": "B1",
+                "viewId": "top",
+                "props": {
+                    "x": 60,
+                    "y": 51,
+                    "width": 4,
+                    "height": 68,
+                    "rotation": {
+                        "pivot": {
+                            "x": 62,
+                            "y": 85
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            -200,
+                            200,
+                            3900
+                        ],
+                        "max": [
+                            200,
+                            7000,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": 3900,
+                        "max": 4500
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 62.2,
+                                "y": 51
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 62.2,
+                                "y": 119
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 60,
+                                "y": 51
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 64,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 97
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 64,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 73
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 64,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 68,
+                        "y": 85
+                    },
+                    "label": "B1"
+                }
+            },
+            {
+                "id": "BM-02",
+                "name": "beam",
+                "mark": "B1",
+                "viewId": "top",
+                "props": {
+                    "x": 120,
+                    "y": 51,
+                    "width": 4,
+                    "height": 68,
+                    "rotation": {
+                        "pivot": {
+                            "x": 122,
+                            "y": 85
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            5800,
+                            200,
+                            3900
+                        ],
+                        "max": [
+                            6200,
+                            7000,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": 3900,
+                        "max": 4500
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 121.8,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 122.2,
+                                "y": 51
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 121.8,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 122.2,
+                                "y": 119
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 120,
+                                "y": 97
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 120,
+                                "y": 73
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 120,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 124,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 97
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 124,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 73
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 124,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 128,
+                        "y": 85
+                    },
+                    "label": "B1"
+                }
+            },
+            {
+                "id": "BM-03",
+                "name": "beam",
+                "mark": "B1",
+                "viewId": "top",
+                "props": {
+                    "x": 180,
+                    "y": 51,
+                    "width": 4,
+                    "height": 68,
+                    "rotation": {
+                        "pivot": {
+                            "x": 182,
+                            "y": 85
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            11800,
+                            200,
+                            3900
+                        ],
+                        "max": [
+                            12200,
+                            7000,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": 3900,
+                        "max": 4500
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 181.8,
+                                "y": 51
+                            },
+                            "end": {
+                                "x": 184,
+                                "y": 51
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 119
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 181.8,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 184,
+                                "y": 119
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 180,
+                                "y": 97
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 180,
+                                "y": 73
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 180,
+                                "y": 51
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 184,
+                                "y": 119
+                            },
+                            "end": {
+                                "x": 184,
+                                "y": 51
+                            },
+                            "visibility": "visible"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 188,
+                        "y": 85
+                    },
+                    "label": "B1"
+                }
+            },
+            {
+                "id": "DT-01",
+                "name": "double_tee",
+                "mark": "DT1",
+                "viewId": "top",
+                "props": {
+                    "x": 62.2,
+                    "y": 97,
+                    "width": 59.599999999999994,
+                    "height": 24,
+                    "rotation": {
+                        "pivot": {
+                            "x": 92,
+                            "y": 109
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            20,
+                            0,
+                            4500
+                        ],
+                        "max": [
+                            5980,
+                            2400,
+                            5000
+                        ]
+                    },
+                    "depth": {
+                        "min": 4500,
+                        "max": 5000
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 97
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 121
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 121
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 121
+                            },
+                            "end": {
+                                "x": 62.2,
+                                "y": 97
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 121.8,
+                                "y": 121
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 97
+                            },
+                            "visibility": "visible"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 92,
+                        "y": 109
+                    },
+                    "label": "DT1"
+                }
+            },
+            {
+                "id": "DT-02",
+                "name": "double_tee",
+                "mark": "DT1",
+                "viewId": "top",
+                "props": {
+                    "x": 62.2,
+                    "y": 73,
+                    "width": 59.599999999999994,
+                    "height": 24,
+                    "rotation": {
+                        "pivot": {
+                            "x": 92,
+                            "y": 85
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            20,
+                            2400,
+                            4500
+                        ],
+                        "max": [
+                            5980,
+                            4800,
+                            5000
+                        ]
+                    },
+                    "depth": {
+                        "min": 4500,
+                        "max": 5000
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 73
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 97
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 62.2,
+                                "y": 73
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 121.8,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 73
+                            },
+                            "visibility": "visible"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 92,
+                        "y": 83
+                    },
+                    "label": "DT1 x2"
+                }
+            },
+            {
+                "id": "DT-03",
+                "name": "double_tee",
+                "mark": "DT1",
+                "viewId": "top",
+                "props": {
+                    "x": 62.2,
+                    "y": 49,
+                    "width": 59.599999999999994,
+                    "height": 24,
+                    "rotation": {
+                        "pivot": {
+                            "x": 92,
+                            "y": 61
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            20,
+                            4800,
+                            4500
+                        ],
+                        "max": [
+                            5980,
+                            7200,
+                            5000
+                        ]
+                    },
+                    "depth": {
+                        "min": 4500,
+                        "max": 5000
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 49
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 49
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 73
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 62.2,
+                                "y": 49
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 121.8,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 49
+                            },
+                            "visibility": "visible"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 92,
+                        "y": 61
+                    },
+                    "label": "DT1"
+                }
+            },
+            {
+                "id": "DT-04",
+                "name": "double_tee",
+                "mark": "DT1",
+                "viewId": "top",
+                "props": {
+                    "x": 122.2,
+                    "y": 97,
+                    "width": 59.60000000000001,
+                    "height": 24,
+                    "rotation": {
+                        "pivot": {
+                            "x": 152,
+                            "y": 109
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            6020,
+                            0,
+                            4500
+                        ],
+                        "max": [
+                            11980,
+                            2400,
+                            5000
+                        ]
+                    },
+                    "depth": {
+                        "min": 4500,
+                        "max": 5000
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 97
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 121
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 121
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 121
+                            },
+                            "end": {
+                                "x": 122.2,
+                                "y": 97
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 181.8,
+                                "y": 121
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 97
+                            },
+                            "visibility": "visible"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 152,
+                        "y": 109
+                    },
+                    "label": "DT1"
+                }
+            },
+            {
+                "id": "DT-05",
+                "name": "double_tee",
+                "mark": "DT1",
+                "viewId": "top",
+                "props": {
+                    "x": 122.2,
+                    "y": 73,
+                    "width": 58.60000000000001,
+                    "height": 24,
+                    "rotation": {
+                        "pivot": {
+                            "x": 151.5,
+                            "y": 85
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            6020,
+                            2400,
+                            4500
+                        ],
+                        "max": [
+                            11880,
+                            4800,
+                            5000
+                        ]
+                    },
+                    "depth": {
+                        "min": 4500,
+                        "max": 5000
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 180.8,
+                                "y": 73
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 180.8,
+                                "y": 97
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 122.2,
+                                "y": 73
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 180.8,
+                                "y": 97
+                            },
+                            "end": {
+                                "x": 180.8,
+                                "y": 73
+                            },
+                            "visibility": "visible"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 151.5,
+                        "y": 85
+                    },
+                    "label": "DT1"
+                }
+            },
+            {
+                "id": "DT-06",
+                "name": "double_tee",
+                "mark": "DT1",
+                "viewId": "top",
+                "props": {
+                    "x": 122.2,
+                    "y": 49,
+                    "width": 59.60000000000001,
+                    "height": 24,
+                    "rotation": {
+                        "pivot": {
+                            "x": 152,
+                            "y": 61
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            6020,
+                            4800,
+                            4500
+                        ],
+                        "max": [
+                            11980,
+                            7200,
+                            5000
+                        ]
+                    },
+                    "depth": {
+                        "min": 4500,
+                        "max": 5000
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 49
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 49
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 73
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 122.2,
+                                "y": 49
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 181.8,
+                                "y": 73
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 49
+                            },
+                            "visibility": "visible"
+                        }
+                    ],
+                    "labelPosition": {
+                        "x": 152,
+                        "y": 61
+                    },
+                    "label": "DT1"
+                }
+            }
+        ],
+        "views": [
+            {
+                "id": "top",
+                "kind": "plan",
+                "title": "Plan / looking down",
+                "projection": "XY",
+                "frame": {
+                    "x": 62,
+                    "y": 49,
+                    "width": 120,
+                    "height": 72
+                },
+                "visibleElementIds": [
+                    "COL-01",
+                    "COL-02",
+                    "COL-03",
+                    "COL-04",
+                    "COL-05",
+                    "COL-06",
+                    "BM-01",
+                    "BM-02",
+                    "BM-03",
+                    "DT-01",
+                    "DT-02",
+                    "DT-03",
+                    "DT-04",
+                    "DT-05",
+                    "DT-06"
+                ],
+                "nonVisibleElementIds": [
+                    "DT-07"
+                ],
+                "dimensions": [
+                    {
+                        "id": "top:dim:x:A-B",
+                        "viewId": "top",
+                        "direction": "x",
+                        "kind": "chain",
+                        "start": {
+                            "x": 62,
+                            "y": 130
+                        },
+                        "end": {
+                            "x": 122,
+                            "y": 130
+                        },
+                        "textPosition": {
+                            "x": 92,
+                            "y": 128.7
+                        },
+                        "value": 6000,
+                        "label": "A-B  6 000"
+                    },
+                    {
+                        "id": "top:dim:x:B-C",
+                        "viewId": "top",
+                        "direction": "x",
+                        "kind": "chain",
+                        "start": {
+                            "x": 122,
+                            "y": 130
+                        },
+                        "end": {
+                            "x": 182,
+                            "y": 130
+                        },
+                        "textPosition": {
+                            "x": 152,
+                            "y": 128.7
+                        },
+                        "value": 6000,
+                        "label": "B-C  6 000"
+                    },
+                    {
+                        "id": "top:dim:x:overall",
+                        "viewId": "top",
+                        "direction": "x",
+                        "kind": "overall",
+                        "start": {
+                            "x": 62,
+                            "y": 137
+                        },
+                        "end": {
+                            "x": 182,
+                            "y": 137
+                        },
+                        "textPosition": {
+                            "x": 122,
+                            "y": 135.7
+                        },
+                        "value": 12000,
+                        "label": "12 000"
+                    },
+                    {
+                        "id": "top:dim:y:1-2",
+                        "viewId": "top",
+                        "direction": "y",
+                        "kind": "chain",
+                        "start": {
+                            "x": 200,
+                            "y": 121
+                        },
+                        "end": {
+                            "x": 200,
+                            "y": 49
+                        },
+                        "textPosition": {
+                            "x": 204.5,
+                            "y": 85
+                        },
+                        "value": 7200,
+                        "label": "1-2  7 200"
+                    },
+                    {
+                        "id": "top:dim:y:overall",
+                        "viewId": "top",
+                        "direction": "y",
+                        "kind": "overall",
+                        "start": {
+                            "x": 225,
+                            "y": 49
+                        },
+                        "end": {
+                            "x": 225,
+                            "y": 121
+                        },
+                        "textPosition": {
+                            "x": 229,
+                            "y": 85
+                        },
+                        "value": 7200,
+                        "label": "7 200"
+                    }
+                ],
+                "levels": [],
+                "gridIds": [
+                    "top:x:A",
+                    "top:x:B",
+                    "top:x:C",
+                    "top:y:1",
+                    "top:y:2"
+                ]
+            }
+        ]
+    },
+    "northSideProjection": {
+        "grids": [
+            {
+                "id": "north:x:A",
+                "viewId": "north",
+                "axis": "x",
+                "name": "A",
+                "at": 0,
+                "start": {
+                    "x": 62,
+                    "y": 177
+                },
+                "end": {
+                    "x": 62,
+                    "y": 233
+                },
+                "bubble": {
+                    "x": 62,
+                    "y": 236
+                }
+            },
+            {
+                "id": "north:x:B",
+                "viewId": "north",
+                "axis": "x",
+                "name": "B",
+                "at": 6000,
+                "start": {
+                    "x": 122,
+                    "y": 177
+                },
+                "end": {
+                    "x": 122,
+                    "y": 233
+                },
+                "bubble": {
+                    "x": 122,
+                    "y": 236
+                }
+            },
+            {
+                "id": "north:x:C",
+                "viewId": "north",
+                "axis": "x",
+                "name": "C",
+                "at": 12000,
+                "start": {
+                    "x": 182,
+                    "y": 177
+                },
+                "end": {
+                    "x": 182,
+                    "y": 233
+                },
+                "bubble": {
+                    "x": 182,
+                    "y": 236
+                }
+            }
+        ],
+        "annotations": [
+            {
+                "id": "north:x:A:bubble",
+                "viewId": "north",
+                "kind": "gridBubble",
+                "text": "A",
+                "props": {
+                    "x": 62,
+                    "y": 236,
+                    "radius": 2.5,
+                    "textHeight": 2.1
+                }
+            },
+            {
+                "id": "north:x:B:bubble",
+                "viewId": "north",
+                "kind": "gridBubble",
+                "text": "B",
+                "props": {
+                    "x": 122,
+                    "y": 236,
+                    "radius": 2.5,
+                    "textHeight": 2.1
+                }
+            },
+            {
+                "id": "north:x:C:bubble",
+                "viewId": "north",
+                "kind": "gridBubble",
+                "text": "C",
+                "props": {
+                    "x": 182,
+                    "y": 236,
+                    "radius": 2.5,
+                    "textHeight": 2.1
+                }
+            },
+            {
+                "id": "north:title",
+                "viewId": "north",
+                "kind": "viewTitle",
+                "text": "02  ELEVATION / GRID 1, LOOKING NORTH",
+                "props": {
+                    "x": 62,
+                    "y": 167,
+                    "height": 2.5,
+                    "weight": "bold"
+                }
+            },
+            {
+                "id": "north:level:ground",
+                "viewId": "north",
+                "kind": "level",
+                "text": "±0.000  GROUND FLOOR",
+                "props": {
+                    "x": 53,
+                    "y": 228,
+                    "height": 2,
+                    "anchor": "end"
+                }
+            },
+            {
+                "id": "north:level:columns",
+                "viewId": "north",
+                "kind": "level",
+                "text": "+4.500  TOP OF COLUMN",
+                "props": {
+                    "x": 53,
+                    "y": 183,
+                    "height": 2,
+                    "anchor": "end"
+                }
+            },
+            {
+                "id": "north:level:double-tees",
+                "viewId": "north",
+                "kind": "level",
+                "text": "+5.000  TOP OF DOUBLE TEE",
+                "props": {
+                    "x": 53,
+                    "y": 178,
+                    "height": 2,
+                    "anchor": "end"
+                }
+            }
+        ],
+        "elements": [
+            {
+                "id": "COL-01",
+                "name": "column",
+                "mark": "C1",
+                "viewId": "north",
+                "props": {
+                    "x": 60,
+                    "y": 183,
+                    "width": 4,
+                    "height": 45,
+                    "rotation": {
+                        "pivot": {
+                            "x": 62,
+                            "y": 205.5
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            -200,
+                            -200,
+                            0
+                        ],
+                        "max": [
+                            200,
+                            200,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": -200,
+                        "max": 200
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 183
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 228
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 60,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 60,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 64,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 64,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": "COL-02",
+                "name": "column",
+                "mark": "C1",
+                "viewId": "north",
+                "props": {
+                    "x": 120,
+                    "y": 183,
+                    "width": 4,
+                    "height": 45,
+                    "rotation": {
+                        "pivot": {
+                            "x": 122,
+                            "y": 205.5
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            5800,
+                            -200,
+                            0
+                        ],
+                        "max": [
+                            6200,
+                            200,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": -200,
+                        "max": 200
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 183
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 228
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 120,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 120,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 124,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 124,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": "COL-03",
+                "name": "column",
+                "mark": "C1",
+                "viewId": "north",
+                "props": {
+                    "x": 180,
+                    "y": 183,
+                    "width": 4,
+                    "height": 45,
+                    "rotation": {
+                        "pivot": {
+                            "x": 182,
+                            "y": 205.5
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            11800,
+                            -200,
+                            0
+                        ],
+                        "max": [
+                            12200,
+                            200,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": -200,
+                        "max": 200
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 183
+                            },
+                            "end": {
+                                "x": 184,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 184,
+                                "y": 228
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 180,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 180,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 184,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 184,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": "COL-06",
+                "name": "column",
+                "mark": "C1",
+                "viewId": "north",
+                "props": {
+                    "x": 179.5,
+                    "y": 183,
+                    "width": 4,
+                    "height": 45,
+                    "rotation": {
+                        "pivot": {
+                            "x": 181.5,
+                            "y": 205.5
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            11750,
+                            7000,
+                            0
+                        ],
+                        "max": [
+                            12150,
+                            7400,
+                            4500
+                        ]
+                    },
+                    "depth": {
+                        "min": 7000,
+                        "max": 7400
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 179.5,
+                                "y": 183
+                            },
+                            "end": {
+                                "x": 183.5,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 179.5,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 183.5,
+                                "y": 228
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 179.5,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 179.5,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 183.5,
+                                "y": 228
+                            },
+                            "end": {
+                                "x": 183.5,
+                                "y": 189
+                            },
+                            "visibility": "hidden"
+                        },
+                        {
+                            "start": {
+                                "x": 183.5,
+                                "y": 189
+                            },
+                            "end": {
+                                "x": 183.5,
+                                "y": 183
+                            },
+                            "visibility": "hidden"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": "DT-01",
+                "name": "double_tee",
+                "mark": "DT1",
+                "viewId": "north",
+                "props": {
+                    "x": 62.2,
+                    "y": 178,
+                    "width": 59.599999999999994,
+                    "height": 5,
+                    "rotation": {
+                        "pivot": {
+                            "x": 92,
+                            "y": 180.5
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            20,
+                            0,
+                            4500
+                        ],
+                        "max": [
+                            5980,
+                            2400,
+                            5000
+                        ]
+                    },
+                    "depth": {
+                        "min": 0,
+                        "max": 2400
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 178
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 178
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 183
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 62.2,
+                                "y": 183
+                            },
+                            "end": {
+                                "x": 62.2,
+                                "y": 178
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 121.8,
+                                "y": 183
+                            },
+                            "end": {
+                                "x": 121.8,
+                                "y": 178
+                            },
+                            "visibility": "visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": "DT-04",
+                "name": "double_tee",
+                "mark": "DT1",
+                "viewId": "north",
+                "props": {
+                    "x": 122.2,
+                    "y": 178,
+                    "width": 59.60000000000001,
+                    "height": 5,
+                    "rotation": {
+                        "pivot": {
+                            "x": 152,
+                            "y": 180.5
+                        },
+                        "angle": 0
+                    },
+                    "modelBounds": {
+                        "min": [
+                            6020,
+                            0,
+                            4500
+                        ],
+                        "max": [
+                            11980,
+                            2400,
+                            5000
+                        ]
+                    },
+                    "depth": {
+                        "min": 0,
+                        "max": 2400
+                    },
+                    "edges": [
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 178
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 178
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 183
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 183
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 122.2,
+                                "y": 183
+                            },
+                            "end": {
+                                "x": 122.2,
+                                "y": 178
+                            },
+                            "visibility": "visible"
+                        },
+                        {
+                            "start": {
+                                "x": 181.8,
+                                "y": 183
+                            },
+                            "end": {
+                                "x": 181.8,
+                                "y": 178
+                            },
+                            "visibility": "visible"
+                        }
+                    ]
+                }
+            }
+        ],
+        "views": [
+            {
+                "id": "north",
+                "number": 2,
+                "kind": "elevation",
+                "title": "Elevation / grid 1, looking north",
+                "projection": "XZ",
+                "frame": {
+                    "x": 62,
+                    "y": 178,
+                    "width": 120,
+                    "height": 50
+                },
+                "visibleElementIds": [
+                    "COL-01",
+                    "COL-02",
+                    "COL-03",
+                    "COL-06",
+                    "DT-01",
+                    "DT-04"
+                ],
+                "nonVisibleElementIds": [
+                    "COL-04",
+                    "COL-05",
+                    "BM-01",
+                    "BM-02",
+                    "BM-03",
+                    "DT-02",
+                    "DT-03",
+                    "DT-05",
+                    "DT-06",
+                    "DT-07"
+                ],
+                "dimensions": [],
+                "levels": [
+                    {
+                        "id": "north:level:ground",
+                        "value": 0,
+                        "label": "±0.000  GROUND FLOOR",
+                        "y": 228
+                    },
+                    {
+                        "id": "north:level:columns",
+                        "value": 4500,
+                        "label": "+4.500  TOP OF COLUMN",
+                        "y": 183
+                    },
+                    {
+                        "id": "north:level:double-tees",
+                        "value": 5000,
+                        "label": "+5.000  TOP OF DOUBLE TEE",
+                        "y": 178
+                    }
+                ],
+                "gridIds": [
+                    "north:x:A",
+                    "north:x:B",
+                    "north:x:C"
+                ]
+            }
+        ]
+    },
+    "southSideProjection": {
+        "grids": [],
+        "annotations": [],
+        "elements": [],
+        "views": []
+    },
+    "eastSideProjection": {
+        "grids": [],
+        "annotations": [],
+        "elements": [],
+        "views": []
+    },
+    "westSideProjection": {
+        "grids": [],
+        "annotations": [],
+        "elements": [],
+        "views": []
+    },
+    "warnings": []
+}
