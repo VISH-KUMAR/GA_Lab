@@ -3,6 +3,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { checkModel } from "../dataChecker/index.js";
 import { formGA } from "../GAHandler/index.js";
+import { createPage } from "../pageHandler/index.js";
+import { createProjection } from "../GAHandler/projection/index.js";
+import {
+  GRID_BUBBLE_OFFSET_MM,
+  GRID_BUBBLE_RADIUS_MM,
+  GRID_LINE_EXTENSION_MM
+} from "../GAHandler/grids/constants.js";
 import { toSvg } from "../renderGA/index.js";
 
 const model = JSON.parse(await readFile(new URL("../data/fr-01.json", import.meta.url), "utf8"));
@@ -73,16 +80,59 @@ for (const side of ["north", "south", "east", "west"]) {
   test(`GAObj includes the ${side} elevation and excludes other side views`, () => {
     const gaObj = formGA(model, [], new Date("2026-12-18T12:00:00.000Z"), side);
     const selectedSection = gaObj[`${side}SideProjection`];
+    const page = createPage(model.id, new Date("2026-12-18T12:00:00.000Z"));
 
     assert.equal(selectedSection.views.length, 1);
     assert.equal(selectedSection.views[0].id, side);
     assert.ok(selectedSection.grids.length > 0);
     assert.ok(selectedSection.elements.length > 0);
+    assertGridLinesExtendPastModel(gaObj.topProjection, createProjection("top", model, page), model);
+    assertGridLinesExtendPastModel(selectedSection, createProjection(side, model, page), model);
     for (const otherSide of ["north", "south", "east", "west"].filter((item) => item !== side)) {
       assert.equal(gaObj[`${otherSide}SideProjection`].views.length, 0);
       assert.equal(gaObj[`${otherSide}SideProjection`].elements.length, 0);
     }
   });
+}
+
+function assertGridLinesExtendPastModel(section, projection, sourceModel) {
+  const bubbleAnnotations = new Map(
+    section.annotations
+      .filter((annotation) => annotation.kind === "gridBubble")
+      .map((annotation) => [annotation.id, annotation])
+  );
+
+  for (const grid of section.grids) {
+    const bubble = bubbleAnnotations.get(`${grid.id}:bubble`);
+    assert.ok(bubble, `${grid.id} has a name bubble`);
+    assert.equal(bubble.text, grid.name);
+    assert.equal(bubble.props.radius, GRID_BUBBLE_RADIUS_MM);
+
+    if (projection.id === "top" && grid.axis === "x") {
+      const bounds = getProjectedRange(sourceModel, 1, projection.y);
+      assert.equal(grid.start.y, bounds.min - GRID_LINE_EXTENSION_MM);
+      assert.equal(grid.end.y, bounds.max + GRID_LINE_EXTENSION_MM);
+      assert.equal(bubble.props.y, grid.start.y - GRID_BUBBLE_OFFSET_MM);
+    } else if (projection.id === "top" && grid.axis === "y") {
+      const bounds = getProjectedRange(sourceModel, 0, projection.x);
+      assert.equal(grid.start.x, bounds.min - GRID_LINE_EXTENSION_MM);
+      assert.equal(grid.end.x, bounds.max + GRID_LINE_EXTENSION_MM);
+      assert.equal(bubble.props.x, grid.start.x - GRID_BUBBLE_OFFSET_MM);
+    } else {
+      const bounds = getProjectedRange(sourceModel, projection.verticalAxis, projection.y);
+      assert.equal(grid.start.y, bounds.min - GRID_LINE_EXTENSION_MM);
+      assert.equal(grid.end.y, bounds.max + GRID_LINE_EXTENSION_MM);
+      assert.equal(bubble.props.y, grid.end.y + GRID_BUBBLE_OFFSET_MM);
+    }
+  }
+}
+
+function getProjectedRange(sourceModel, modelAxis, project) {
+  const values = sourceModel.elements.flatMap((element) => [
+    project(element.min[modelAxis]),
+    project(element.max[modelAxis])
+  ]);
+  return { min: Math.min(...values), max: Math.max(...values) };
 }
 
 for (const sampleName of ["fr-02.json", "fr-03.json"]) {

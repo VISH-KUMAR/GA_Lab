@@ -1,0 +1,6 @@
+export const GRID_LINE_EXTENSION_MM = 4;
+export const GRID_BUBBLE_RADIUS_MM = 2.5;
+export const GRID_BUBBLE_GAP_MM = 0.5;
+export const GRID_BUBBLE_TEXT_HEIGHT_MM = 2.1;
+
+export const GRID_BUBBLE_OFFSET_MM = GRID_BUBBLE_RADIUS_MM + GRID_BUBBLE_GAP_MM;

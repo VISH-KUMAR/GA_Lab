@@ -73,7 +73,7 @@ The current projections use orthographic box bounds; `renderGA` does not perform
 
 - One A3 landscape sheet (420 × 297 mm) at nominal 1:100.
 - Two views: plan looking down and one selected orthographic elevation (north, south, east, or west).
-- X/Y grids with named circular bubbles in plan; the elevation shows grids along its horizontal axis and level references. Grids along the viewing direction collapse edge-on and are not drawn as separate elevation axes.
+- Named grid lines extend 4 paper mm beyond the model envelope in both views and end at circular bubbles containing each grid name. The elevation shows grids along its horizontal axis and level references; grids along the viewing direction collapse edge-on and are not drawn as separate elevation axes.
 - Plan chain dimensions between adjacent grid axes and overall grid size in both directions. Dimensions are in model mm.
 - Ground level, maximum column top, and maximum double-tee top. The top values are derived from supplied box bounds and printed in metres.
 - Piece marks on plan; title block with model id, “General arrangement”, scale, date, and sheet size.

@@ -85,7 +85,7 @@ Each projection owns its own grids, annotations, projected elements, and views; 
 
 ### Grids
 
-`grids/formGrids.js` maps grid axes to view-specific endpoints and returns only grid records; it does not create annotations or mutate the GAObj. `annotations/gridAnnotations.js` converts those records into bubble/text annotations. The renderer visits each projection section and draws its grids and annotations independently.
+`grids/formGrids.js` maps grid axes to view-specific endpoints, extending them 4 paper mm beyond the model bounds, and returns only grid records; it does not create annotations or mutate the GAObj. `annotations/gridAnnotations.js` converts those records into circular name-bubble annotations. The renderer visits each projection section and draws its grids and annotations independently.
 
 ### Projections and visibility
 
