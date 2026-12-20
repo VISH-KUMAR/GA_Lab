@@ -29,6 +29,7 @@ function loadModel(model) {
   currentGAObj = formGA(model, result.warnings);
   renderGA(canvas, currentGAObj);
   document.querySelector("#model-id").textContent = model.id;
+  document.querySelector("#page-scale").textContent = currentGAObj.pageData.scale.text;
   status.textContent = `${model.id} · ${model.elements.length} elements · ${currentGAObj.pageData.sheet.text} at ${currentGAObj.pageData.scale.text}`;
   renderWarnings(result.warnings);
   download.disabled = false;
