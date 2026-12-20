@@ -10,19 +10,26 @@ const PIECE_MARK_GAP_MM = 1.5;
 export function formSideProjection(model, page, direction = "north") {
   const projection = createProjection(direction, model, page);
   const { visibleElements, nonVisibleElements } = classifyElements(model.elements, projection);
+  
   const boundsCounts = countBounds(model.elements);
+  
   const projectedElements = visibleElements.map((element) => ({
     element,
     bounds: projection.projectBox(element)
   }));
+  
   const gridAxis = direction === "north" || direction === "south" ? "y" : "x";
   const projectedGridAxis = projection.horizontalAxis === 0 ? "x" : "y";
+  
   const gridXs = model.grids[projectedGridAxis].map((grid) => projection.x(grid.at));
+  
   const elementBounds = projectedElements.map((item) => item.bounds);
   const occupiedLabels = [];
+  
   const elements = projectedElements.map(({ element, bounds }) => {
     const duplicateCount = boundsCounts.get(boxKey(element)) ?? 1;
     const label = duplicateCount > 1 ? `${element.mark} x${duplicateCount}` : element.mark;
+    
     const labelData = placePieceMark(
       label,
       bounds,
@@ -34,9 +41,11 @@ export function formSideProjection(model, page, direction = "north") {
     occupiedLabels.push(labelData.bounds);
     return formProjectedElement(element, model.elements, projection, direction, labelData);
   });
+
   const levels = formLevels(model, projection);
   const grids = [...model.grids[gridAxis]].sort((a, b) => a.at - b.at);
   const grid = direction === "north" || direction === "west" ? grids[0] : grids.at(-1);
+  
   const view = {
     id: direction,
     number: 2,
@@ -49,6 +58,7 @@ export function formSideProjection(model, page, direction = "north") {
     dimensions: [],
     levels
   };
+
   return { view, projection, elements, dimensions: [], levels };
 }
 
@@ -57,8 +67,10 @@ function placePieceMark(label, bounds, elementBounds, gridXs, occupiedLabels) {
     PIECE_MARK_HEIGHT_MM * 1.8,
     label.length * PIECE_MARK_HEIGHT_MM * 0.58 + 1.4
   );
+
   const centerX = bounds.x + bounds.width / 2;
   const xOffsets = getLabelOffsets(bounds.width, textWidth);
+  
   const candidates = xOffsets.map((offset) => ({
     position: {
       x: centerX + offset,
@@ -125,9 +137,11 @@ function placePieceMark(label, bounds, elementBounds, gridXs, occupiedLabels) {
 function getLabelOffsets(elementWidth, labelWidth) {
   const step = labelWidth + PIECE_MARK_GAP_MM;
   const offsets = [0];
+
   for (let offset = step; offset < elementWidth / 2; offset += step) {
     offsets.push(offset, -offset);
   }
+
   return offsets;
 }
 
@@ -146,9 +160,11 @@ function overlaps(a, b) {
 
 function countBounds(elements) {
   const counts = new Map();
+
   for (const element of elements) {
     const key = boxKey(element);
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
+
   return counts;
 }

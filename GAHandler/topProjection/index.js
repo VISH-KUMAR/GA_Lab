@@ -56,6 +56,7 @@ export function formTopProjection(model, page) {
 
 function countBounds(elements) {
   const counts = new Map();
+  
   for (const element of elements) {
     const key = boxKey(element);
     counts.set(key, (counts.get(key) ?? 0) + 1);
