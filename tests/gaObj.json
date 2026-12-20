@@ -107,15 +107,15 @@
                 "at": 0,
                 "start": {
                     "x": 62,
-                    "y": 48
+                    "y": 43
                 },
                 "end": {
                     "x": 62,
-                    "y": 123
+                    "y": 127
                 },
                 "bubble": {
                     "x": 62,
-                    "y": 44.5
+                    "y": 40
                 }
             },
             {
@@ -126,15 +126,15 @@
                 "at": 6000,
                 "start": {
                     "x": 122,
-                    "y": 48
+                    "y": 43
                 },
                 "end": {
                     "x": 122,
-                    "y": 123
+                    "y": 127
                 },
                 "bubble": {
                     "x": 122,
-                    "y": 44.5
+                    "y": 40
                 }
             },
             {
@@ -145,15 +145,15 @@
                 "at": 12000,
                 "start": {
                     "x": 182,
-                    "y": 48
+                    "y": 43
                 },
                 "end": {
                     "x": 182,
-                    "y": 123
+                    "y": 127
                 },
                 "bubble": {
                     "x": 182,
-                    "y": 44.5
+                    "y": 40
                 }
             },
             {
@@ -163,15 +163,15 @@
                 "name": "1",
                 "at": 0,
                 "start": {
-                    "x": 60,
+                    "x": 56,
                     "y": 121
                 },
                 "end": {
-                    "x": 184,
+                    "x": 188,
                     "y": 121
                 },
                 "bubble": {
-                    "x": 54,
+                    "x": 53,
                     "y": 121
                 }
             },
@@ -182,15 +182,15 @@
                 "name": "2",
                 "at": 7200,
                 "start": {
-                    "x": 60,
+                    "x": 56,
                     "y": 49
                 },
                 "end": {
-                    "x": 184,
+                    "x": 188,
                     "y": 49
                 },
                 "bubble": {
-                    "x": 54,
+                    "x": 53,
                     "y": 49
                 }
             }
@@ -203,7 +203,7 @@
                 "text": "A",
                 "props": {
                     "x": 62,
-                    "y": 44.5,
+                    "y": 40,
                     "radius": 2.5,
                     "textHeight": 2.1
                 }
@@ -215,7 +215,7 @@
                 "text": "B",
                 "props": {
                     "x": 122,
-                    "y": 44.5,
+                    "y": 40,
                     "radius": 2.5,
                     "textHeight": 2.1
                 }
@@ -227,7 +227,7 @@
                 "text": "C",
                 "props": {
                     "x": 182,
-                    "y": 44.5,
+                    "y": 40,
                     "radius": 2.5,
                     "textHeight": 2.1
                 }
@@ -238,7 +238,7 @@
                 "kind": "gridBubble",
                 "text": "1",
                 "props": {
-                    "x": 54,
+                    "x": 53,
                     "y": 121,
                     "radius": 2.5,
                     "textHeight": 2.1
@@ -250,7 +250,7 @@
                 "kind": "gridBubble",
                 "text": "2",
                 "props": {
-                    "x": 54,
+                    "x": 53,
                     "y": 49,
                     "radius": 2.5,
                     "textHeight": 2.1
@@ -482,7 +482,7 @@
                 "id": "top:dim:x:A-B",
                 "viewId": "top",
                 "kind": "dimension",
-                "text": "A-B  6 000",
+                "text": "A-B 6000",
                 "props": {
                     "start": {
                         "x": 62,
@@ -504,7 +504,7 @@
                 "id": "top:dim:x:B-C",
                 "viewId": "top",
                 "kind": "dimension",
-                "text": "B-C  6 000",
+                "text": "B-C 6000",
                 "props": {
                     "start": {
                         "x": 122,
@@ -526,7 +526,7 @@
                 "id": "top:dim:x:overall",
                 "viewId": "top",
                 "kind": "dimension",
-                "text": "12 000",
+                "text": "12000",
                 "props": {
                     "start": {
                         "x": 62,
@@ -548,7 +548,7 @@
                 "id": "top:dim:y:1-2",
                 "viewId": "top",
                 "kind": "dimension",
-                "text": "1-2  7 200",
+                "text": "1-2 7200",
                 "props": {
                     "start": {
                         "x": 200,
@@ -570,7 +570,7 @@
                 "id": "top:dim:y:overall",
                 "viewId": "top",
                 "kind": "dimension",
-                "text": "7 200",
+                "text": "7200",
                 "props": {
                     "start": {
                         "x": 225,
@@ -2295,7 +2295,7 @@
                             "y": 128.7
                         },
                         "value": 6000,
-                        "label": "A-B  6 000"
+                        "label": "A-B 6000"
                     },
                     {
                         "id": "top:dim:x:B-C",
@@ -2315,7 +2315,7 @@
                             "y": 128.7
                         },
                         "value": 6000,
-                        "label": "B-C  6 000"
+                        "label": "B-C 6000"
                     },
                     {
                         "id": "top:dim:x:overall",
@@ -2335,7 +2335,7 @@
                             "y": 135.7
                         },
                         "value": 12000,
-                        "label": "12 000"
+                        "label": "12000"
                     },
                     {
                         "id": "top:dim:y:1-2",
@@ -2355,7 +2355,7 @@
                             "y": 85
                         },
                         "value": 7200,
-                        "label": "1-2  7 200"
+                        "label": "1-2 7200"
                     },
                     {
                         "id": "top:dim:y:overall",
@@ -2375,7 +2375,7 @@
                             "y": 85
                         },
                         "value": 7200,
-                        "label": "7 200"
+                        "label": "7200"
                     }
                 ],
                 "levels": [],
@@ -2399,15 +2399,15 @@
                 "at": 0,
                 "start": {
                     "x": 62,
-                    "y": 177
+                    "y": 174
                 },
                 "end": {
                     "x": 62,
-                    "y": 233
+                    "y": 232
                 },
                 "bubble": {
                     "x": 62,
-                    "y": 236
+                    "y": 235
                 }
             },
             {
@@ -2418,15 +2418,15 @@
                 "at": 6000,
                 "start": {
                     "x": 122,
-                    "y": 177
+                    "y": 174
                 },
                 "end": {
                     "x": 122,
-                    "y": 233
+                    "y": 232
                 },
                 "bubble": {
                     "x": 122,
-                    "y": 236
+                    "y": 235
                 }
             },
             {
@@ -2437,15 +2437,15 @@
                 "at": 12000,
                 "start": {
                     "x": 182,
-                    "y": 177
+                    "y": 174
                 },
                 "end": {
                     "x": 182,
-                    "y": 233
+                    "y": 232
                 },
                 "bubble": {
                     "x": 182,
-                    "y": 236
+                    "y": 235
                 }
             }
         ],
@@ -2457,7 +2457,7 @@
                 "text": "A",
                 "props": {
                     "x": 62,
-                    "y": 236,
+                    "y": 235,
                     "radius": 2.5,
                     "textHeight": 2.1
                 }
@@ -2469,7 +2469,7 @@
                 "text": "B",
                 "props": {
                     "x": 122,
-                    "y": 236,
+                    "y": 235,
                     "radius": 2.5,
                     "textHeight": 2.1
                 }
@@ -2481,7 +2481,7 @@
                 "text": "C",
                 "props": {
                     "x": 182,
-                    "y": 236,
+                    "y": 235,
                     "radius": 2.5,
                     "textHeight": 2.1
                 }
@@ -2496,6 +2496,150 @@
                     "y": 167,
                     "height": 2.5,
                     "weight": "bold"
+                }
+            },
+            {
+                "id": "north:COL-01:piece-mark",
+                "viewId": "north",
+                "kind": "pieceMark",
+                "text": "C1",
+                "props": {
+                    "x": 67.75,
+                    "y": 205.9625,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true,
+                    "leader": {
+                        "start": {
+                            "x": 64,
+                            "y": 205.5
+                        },
+                        "end": {
+                            "x": 65.5,
+                            "y": 205.5
+                        }
+                    }
+                }
+            },
+            {
+                "id": "north:COL-02:piece-mark",
+                "viewId": "north",
+                "kind": "pieceMark",
+                "text": "C1",
+                "props": {
+                    "x": 127.75,
+                    "y": 205.9625,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true,
+                    "leader": {
+                        "start": {
+                            "x": 124,
+                            "y": 205.5
+                        },
+                        "end": {
+                            "x": 125.5,
+                            "y": 205.5
+                        }
+                    }
+                }
+            },
+            {
+                "id": "north:COL-03:piece-mark",
+                "viewId": "north",
+                "kind": "pieceMark",
+                "text": "C1",
+                "props": {
+                    "x": 187.75,
+                    "y": 205.9625,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true,
+                    "leader": {
+                        "start": {
+                            "x": 184,
+                            "y": 205.5
+                        },
+                        "end": {
+                            "x": 185.5,
+                            "y": 205.5
+                        }
+                    }
+                }
+            },
+            {
+                "id": "north:COL-06:piece-mark",
+                "viewId": "north",
+                "kind": "pieceMark",
+                "text": "C1",
+                "props": {
+                    "x": 175.75,
+                    "y": 205.9625,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true,
+                    "leader": {
+                        "start": {
+                            "x": 179.5,
+                            "y": 205.5
+                        },
+                        "end": {
+                            "x": 178,
+                            "y": 205.5
+                        }
+                    }
+                }
+            },
+            {
+                "id": "north:DT-01:piece-mark",
+                "viewId": "north",
+                "kind": "pieceMark",
+                "text": "DT1",
+                "props": {
+                    "x": 92,
+                    "y": 175.525,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true,
+                    "leader": {
+                        "start": {
+                            "x": 92,
+                            "y": 178
+                        },
+                        "end": {
+                            "x": 92,
+                            "y": 176.5
+                        }
+                    }
+                }
+            },
+            {
+                "id": "north:DT-04:piece-mark",
+                "viewId": "north",
+                "kind": "pieceMark",
+                "text": "DT1",
+                "props": {
+                    "x": 152,
+                    "y": 175.525,
+                    "height": 2.5,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "background": true,
+                    "leader": {
+                        "start": {
+                            "x": 152,
+                            "y": 178
+                        },
+                        "end": {
+                            "x": 152,
+                            "y": 176.5
+                        }
+                    }
                 }
             },
             {
@@ -2614,7 +2758,22 @@
                             },
                             "visibility": "visible"
                         }
-                    ]
+                    ],
+                    "labelPosition": {
+                        "x": 67.75,
+                        "y": 205.9625
+                    },
+                    "label": "C1",
+                    "labelLeader": {
+                        "start": {
+                            "x": 64,
+                            "y": 205.5
+                        },
+                        "end": {
+                            "x": 65.5,
+                            "y": 205.5
+                        }
+                    }
                 }
             },
             {
@@ -2695,7 +2854,22 @@
                             },
                             "visibility": "visible"
                         }
-                    ]
+                    ],
+                    "labelPosition": {
+                        "x": 127.75,
+                        "y": 205.9625
+                    },
+                    "label": "C1",
+                    "labelLeader": {
+                        "start": {
+                            "x": 124,
+                            "y": 205.5
+                        },
+                        "end": {
+                            "x": 125.5,
+                            "y": 205.5
+                        }
+                    }
                 }
             },
             {
@@ -2776,7 +2950,22 @@
                             },
                             "visibility": "visible"
                         }
-                    ]
+                    ],
+                    "labelPosition": {
+                        "x": 187.75,
+                        "y": 205.9625
+                    },
+                    "label": "C1",
+                    "labelLeader": {
+                        "start": {
+                            "x": 184,
+                            "y": 205.5
+                        },
+                        "end": {
+                            "x": 185.5,
+                            "y": 205.5
+                        }
+                    }
                 }
             },
             {
@@ -2868,7 +3057,22 @@
                             },
                             "visibility": "hidden"
                         }
-                    ]
+                    ],
+                    "labelPosition": {
+                        "x": 175.75,
+                        "y": 205.9625
+                    },
+                    "label": "C1",
+                    "labelLeader": {
+                        "start": {
+                            "x": 179.5,
+                            "y": 205.5
+                        },
+                        "end": {
+                            "x": 178,
+                            "y": 205.5
+                        }
+                    }
                 }
             },
             {
@@ -2949,7 +3153,22 @@
                             },
                             "visibility": "visible"
                         }
-                    ]
+                    ],
+                    "labelPosition": {
+                        "x": 92,
+                        "y": 175.525
+                    },
+                    "label": "DT1",
+                    "labelLeader": {
+                        "start": {
+                            "x": 92,
+                            "y": 178
+                        },
+                        "end": {
+                            "x": 92,
+                            "y": 176.5
+                        }
+                    }
                 }
             },
             {
@@ -3030,7 +3249,22 @@
                             },
                             "visibility": "visible"
                         }
-                    ]
+                    ],
+                    "labelPosition": {
+                        "x": 152,
+                        "y": 175.525
+                    },
+                    "label": "DT1",
+                    "labelLeader": {
+                        "start": {
+                            "x": 152,
+                            "y": 178
+                        },
+                        "end": {
+                            "x": 152,
+                            "y": 176.5
+                        }
+                    }
                 }
             }
         ],

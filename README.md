@@ -1,129 +1,150 @@
-# Raycast to General Arrangement
-
-An intentionally small, inspectable first step toward transforming building geometry into a site-setting-out drawing. The current application checks axis-aligned element boxes and grid coordinates, builds a structured `GAObj`, then draws it to Canvas or exports it as a paper-sized SVG.
-
-The output is a general arrangement (GA): a drawing for locating pieces on site. It is not a fabrication drawing, connection design, structural analysis, or an IFC viewer.
-
-## Project status
-
-**Implemented:** JSON model upload, selectable FR-01/02/03 sample models, geometry validation, column/grid-centre, duplicate-box, and double-tee bearing warnings, plan and selectable north/south/east/west elevation, grid bubbles, chain and overall dimensions, level labels, A3 title block, canvas preview, SVG download, and Node-based tests.
-
-**Not implemented yet:** raw ray casting, IFC parsing, rotated/non-box elements, automatic view fitting for arbitrary-size models, standards-compliant hidden-line removal, and guaranteed annotation collision resolution. The current input already represents the result of a geometry extraction step; it is not raw ray hit data.
-
-## Run it
-
-Requirements: a modern browser and Node.js 18+ for tests. No runtime npm packages are required.
+# How to run
+|- index.html -> open with live server extension in VS Code
+or 
+|- Open a terminal in the GA_Lab project root, then start a local web server:
 
 ```sh
-npm test
-python3 -m http.server 8000
+python3 -m http.server 8010 --directory
 ```
+Open <http://127.0.0.1:8010/> in your browser. Keep the terminal running while using the application.
 
-Open `http://localhost:8000`. Choose a sample testcase from the dropdown or use **Load model JSON** to inspect another model. Select one elevation side; the plan remains and the selected elevation replaces the previous side view. Use **Download SVG** to export. Serve files over HTTP because the browser fetches the sample JSON as an ES module application. The exported SVG has physical dimensions of `420mm × 297mm` and a `viewBox` in the same millimetre coordinate system.
+# Problem Statement: What i understood
 
-## Input contract
+Some engineers creates 3d models of buildings | building parts | construction related parts. 
+That 3d model has all the details about what dimensions | placements | what parts etc..
+At the constructions sites this is not feasible to have 3d model because it needs a system and check in that then build. so 
+we draw General Arrangement (GA) drawing, which tells site team in 2d paper that where each piece goes. 
 
-The runnable example is [`data/fr-01.json`](data/fr-01.json), preserving the FR-01 model and coordinates from the project brief. Coordinates are millimetres: X east, Y north, Z up; ground floor is Z = 0. Every element is currently an axis-aligned box whose `min` and `max` are opposite XYZ corners.
+right now human sit and draw that and that can be automated with a software, as
+3d model will have which needs to draw the specific side views of the given 3d model. 
 
-```json
-{
-  "id": "FR-01",
-  "grids": {
-    "x": [{ "name": "A", "at": 0 }, { "name": "B", "at": 6000 }],
-    "y": [{ "name": "1", "at": 0 }, { "name": "2", "at": 7200 }]
-  },
-  "elements": [{
-    "id": "COL-01", "type": "column", "mark": "C1",
-    "min": [-200, -200, 0], "max": [200, 200, 4500]
-  }]
-}
-```
+-----------------
 
-The example is abbreviated; use the linked JSON for the complete model.
+# Approach
 
-Additional clean samples are available in `data/fr-02.json` (one span with three grid lines in Y) and `data/fr-03.json` (two-by-two bays with repeated double-tee placements). Both follow the same input contract and are covered by pipeline tests.
+Based on the problem statement we know that we can have complex 3d models also, so GA drawing from 3d model
+project should be structured in a way which can handle 
+    - any new things (new type | dimesions...) coming in 3d model
+    - we should be able debug different parts independenly. 
 
-| Field | Meaning and validation |
-| --- | --- |
-| `id` | Required model identifier; appears in the title block and output filename. |
-| `grids.x`, `grids.y` | At least two named axes in each direction. Each `name` is unique per axis and each `at` is a finite coordinate in mm. |
-| `elements[].id` | Required unique element identifier. |
-| `elements[].type` | One of `column`, `beam`, `double_tee`. |
-| `elements[].mark` | Required piece mark, e.g. `C1`; shown in plan and on visible elevation elements. A shared mark is not proof of fabrication equivalence. |
-| `elements[].min`, `elements[].max` | Three finite mm coordinates `[x,y,z]`; each min component must be strictly smaller than its max component. |
+|- I have kept the code in a functional way with more pure functions. 
+such that we can debug clearly and a modular extensible codebase such that with architecture we should be able understand what piece doing what.
 
-Extra JSON properties are ignored. Grid axes are sorted by coordinate for drawing. The user-uploaded JSON must follow the same contract.
+|- High level structure
+    |- dataChecker
+        - sanity checker on the data coming from raycast or ifc parsed data, so that we can find if any issue is there in data or not. 
+    
+    |- pageHandler
+        - if page standards changes this should handle that
+    
+    |- GAHandler -> individual parts of can be checked and debugged seperatedly
+        - this will form GA object without rendering any element anywhere
+        - this will form all data of annotations | grids | projections | page info
+        - GA object structure
+            {
+                "kind": "GAObj",
+                "version": 1,
+                "modelId": "FR-01",
+                "dimension": {
+                    "width": 420,
+                    "height": 297
+                },
+                "pageData": {
+                    
+                },
+                "topProjection": {
+                    "grids": [ ],
+                    "annotations": [ ],
+                    "elements": [ ],
+                    "views": [ ]
+                },
+                "northSideProjection": {
+                    "grids": [ ],
+                    "annotations": [ ],
+                    "elements": [ ],
+                    "views": [ ]
+                },
+                ...
+                "warnings": []
+            }
 
-## Conversion pipeline
+    |- renderGA -> this will take input of GAObject which has formed in GAHandler
+        - from GA object we will form commands -> a generlized form of list of data so we can just loop that and draw on canvas or form SVG
+        - draw on canvas 
+        - form svg
 
-1. **Read:** fetch the bundled model or parse a user-selected JSON file.
-2. **Validate:** reject missing identifiers, unsupported types, malformed bounds, and invalid grids; report drawable engineering/data warnings without changing input.
-3. **Project:** retain model coordinates in mm and map model mm to paper mm with `paper = model × 0.01` for 1:100.
-4. **Build `GAObj`:** page metadata plus projection-scoped grids, annotations, elements, and visibility lists. Plan and the selected elevation stay in separate sections; `formGA` defaults to north when no side is supplied.
-5. **Render:** hand `GAObj` to `renderGA`, which paints its prepared data to Canvas or serializes it as SVG. It does not recalculate building geometry.
+------------------
 
-View mappings:
+# The questions you would ask a detailer before writing code, and the assumptions you made instead.
 
-- Plan: `paperX = planOriginX + (modelX - minimumXGrid) / 100`; `paperY = planTop + (maximumYGrid - modelY) / 100`. Y is reversed because sheet coordinates increase downwards.
-- Grid-1 elevation: `paperX = elevationOriginX + (modelX - minimumXGrid) / 100`; `paperY = elevationTop + (maximumZ - modelZ) / 100`. It looks north; lower Y is nearer the viewer.
+1. sheet
+    - size is fixed or can vary?
+    - margins will be fixed
+    - any fixed texts that should always come on the page like title | scale..etc
+2. projections (General Arrangement) 
+    - top | side -> will it be an input or the data itself can tell? 
+    - all projections in same sheet ? need to find the empty space and draw or there is rule to draw in some order?
+3. scale can be different for different drawings?
+4. Discussion on GAObject (which will be formed by the code) data that how feasible it to understand as we could make in such a way that we can find the debug area by checking it. and by seeing it also we should be able to understand by seeing it.
+5. Curves will there? 
+6. about the input json
+    - possible elements types and drawing expectations
+    - can element have different shapes and how that will coming?
+    - Grids will be for each each floors or only for one time? 
+7. More examples of given input's output so i know what we are expecting finally in drawing
 
-The current projections use orthographic box bounds; `renderGA` does not perform perspective viewing or ray casting.
+Assumtions in code:
+1. fixed page size: A3 as per given in the inputs
+2. fixing the projections position
+    projections: {
+        top: { x: 62, y: 49 },
+        north: { x: 62, y: 178 }
+    }
+3. one page will have one top and one elivated side projection
 
-## Drawing output
+------------------
 
-- One A3 landscape sheet (420 × 297 mm) at nominal 1:100.
-- Two views: plan looking down and one selected orthographic elevation (north, south, east, or west).
-- Named grid lines extend 4 paper mm beyond the model envelope in both views and end at circular bubbles containing each grid name. The elevation shows grids along its horizontal axis and level references; grids along the viewing direction collapse edge-on and are not drawn as separate elevation axes.
-- Plan chain dimensions between adjacent grid axes and overall grid size in both directions. Dimensions are in model mm.
-- Ground level, maximum column top, and maximum double-tee top. The top values are derived from supplied box bounds and printed in metres.
-- Piece marks on plan and visible elevation elements; title block with model id, “General arrangement”, scale, date, and sheet size.
-- Text sizes are paper-space millimetres; principal annotation text is 2.5 mm high.
-- Some obscured box edges are dashed by a simple overlap heuristic. It is not a full CAD hidden-line algorithm.
-- SVG root dimensions, viewBox, stroke widths, and text sizes use physical mm units. Print at actual size / 100% if a paper sheet is required.
+# Anything in the model or the rules that looks wrong, unclear or in conflict, and what you did about it.
+- input data can be duplicated values or id.. 
+- added a checker which will check the input data and we see if anything is wrong in the input data itself
 
-See [drawing-spec.md](docs/drawing-spec.md) for view conventions, visibility assumptions, and limitations.
+- checker catched few warnings in the data
+    - COL-06 centre is 50 mm from x-grid C; expected within 1 mm.
+    - DT-07 has exactly the same box as DT-02; both are retained.
+    - DT-05 may have less than 100 mm bearing at an end (minimum detected overlap: 80 mm).
 
-## Architecture
+didn't do anything to update as i am something can be correct also but the code would update it, so need rules what needs to be update and what not.
 
-```text
-JSON ──> dataChecker ──> GAHandler ──> GAObj ──> renderGA
-                 warnings   page + views          Canvas / SVG
-```
+------------------
 
-- `pageHandler/`: paper size, orientation, margins, title block, scale, and fixed view anchors.
-- `GAHandler/formGAObj.js`: initial GA object with page dimensions, page data, and separate empty data sections for each projection.
-- `GAHandler/pageData/`: separate handlers for heading, model id, scale, model metadata, date, and sheet fields.
-- `GAHandler/grids/formGrids.js`: creates grid axis records only; `annotations/gridAnnotations.js` creates bubble annotations.
-- `GAHandler/topProjection/` and `sideProjection/`: classify visible/non-visible elements and produce view-specific projected geometry.
-- `GAHandler/projection/`: shared top/north/south/east/west orthographic transforms.
-- `GAHandler/annotations/elementsAnnotations.js`: piece marks, dimensions, levels, and view headings.
-- `GAHandler/utils/`: visibility, projected edges, dimensions, and level helpers.
-- `dataChecker/index.js`: coordinates the input checks; `gridsCheck.js` validates grid axes/alignment; `elementsCheck.js` checks element rules; `util.js` holds shared bound helpers.
-- `renderGA/draw/index.js`: sets up Canvas and dispatches each paint command to its kind-specific drawer.
-- `renderGA/draw/`: contains separate Canvas drawers for lines, rectangles, circles, text, and projected elements.
-- `renderGA/svg/index.js`: creates the SVG document and dispatches commands to kind-specific serializers.
-- `renderGA/svg/`: separate SVG serializers for lines, rectangles, circles, text, and projected elements.
-- `main.js`: coordinates sample selection and file input, elevation-side selection, checking, representation building, rendering, and download.
-- `Utils/`: common UI-independent primitives and formatting; `data/fr-01.json`: sample model; `tests/`: pipeline and checker tests.
+# What would change if the model came from a real IFC file with thousands of elements, shapes that are not boxes and rotated pieces, and if a second customer wanted a different drawing standard.
 
-See [architecture.md](docs/architecture.md) for the `GAObj` shape, visibility rules, and module responsibilities.
-For a full contributor handoff, including current decisions from project discussions, see [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
+- if data coming from IFC we need a transformer / parser which should convert the given IFC data into the processable data
+- thousands of elements are coming
+    - need to add support for each type of element based on the GA expectations
+    - rendering optimizations 
+        - multi layer canavs rendering
+        - off screen canvas
+        - 
 
-## Known FR-01 data warnings
+- Different Drawing Standard
+    - drawing standard means i am assuming different page size or different dimension or coordinates system, but the input data is following same structure, current code should be able to handle that. 
 
-Warnings preserve the submitted geometry; no silent repair occurs:
+-------------------
 
-- `DT-07` has exactly the same box as `DT-02`. Both records remain; plan annotation denotes a shared `DT1 x2` footprint.
-- `DT-05` ends at X = 11880 while its east support beam begins at X = 11800: 80 mm overlap, below the brief's 100 mm minimum bearing. The model checker reports this; it does not resize the tee.
-- `COL-06` has a centre at X = 11950, 50 mm away from grid C at X = 12000. The model checker reports the offset; it does not snap the column to the grid.
-- Bearing checks are simplified box intersections at a shared Z interface. They do not validate corbels, connection details, actual bearing surfaces, tolerances, or structural design.
+# AI Use
+    |- Devin -> GPT-6 luna medium thinking model
 
-These are model-data findings. Correct the source if a different geometry is intended.
 
-## Raycast and IFC roadmap
+    - Gave the model all the project architecture | drawing rules | it's role what it needs to do
+    and asked it to bulid codebased which should be modular but Got single files. 
+    https://github.com/VISH-KUMAR/GA_Lab/commit/f96f3dbccd323112021a7ca9c82f5386d6c31e22
 
-A ray hit is a measurement, not an element. A future extraction adapter must group hits by source object, document coordinate frame and units, fit geometry with stated tolerances, preserve stable IFC GlobalIds where available, and report confidence/missing surfaces. It must not present an axis-aligned bounding box as an exact outline for rotated members.
+    - it gave working version of the what we asked but code is not in 
+        - proper structure to extend. 
+        - it will be time consuming to debug 
+        - i asked it to keep the project architecture in specific way, this time it missed that. 
+    
+    - not keeping the proper vertical spacings making the code less readable. 
+    - for we have to specifically asked in what refactoring we have to do, i didn't find it doing in a more readable way of refactoring of codebase in this project.
 
-No IFC parser is included. Keep a future IFC.js/web-ifc integration separate from drawing generation: apply IFC placements, convert units to mm once, explicitly map supported entity classes, then emit the normalized input model. Unsupported or approximate geometry should be surfaced as diagnostics.
-
-Recommended next milestones: (1) bounds-driven sheet fitting; (2) raycast adapter and normalized provenance; (3) IFC adapter; (4) robust hidden-line removal and annotation collision/leader placement; (5) piece schedules and expanded QA. Extraction, validation, drawing, and serialization should remain independent and testable.
