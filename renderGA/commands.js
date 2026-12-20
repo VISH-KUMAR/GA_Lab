@@ -110,6 +110,16 @@ function addAnnotationCommands(commands, annotation) {
     return;
   }
 
+  if (props.leader) {
+    commands.push(line(
+      props.leader.start.x,
+      props.leader.start.y,
+      props.leader.end.x,
+      props.leader.end.y,
+      { widthMm: 0.12 }
+    ));
+  }
+
   if (annotation.kind === "level") {
     commands.push(line(props.x - 2, props.y, props.x + 2, props.y, { widthMm: 0.16 }));
     commands.push(text(props.x - 2, props.y - 1, annotation.text, { height: props.height, anchor: "end" }));

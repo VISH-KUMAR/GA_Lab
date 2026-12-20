@@ -81,7 +81,7 @@ FR-01 has three expected warnings: `DT-07` duplicates the bounds of `DT-02`; `DT
 
 ## Drawing and renderer behavior
 
-The current sheet has a plan looking down and one selected side elevation; north is the default. Grid lines in both views extend 4 paper mm beyond the model envelope and have circular name bubbles. Plan dimensions are based on grid coordinates, not concrete faces. Plan labels use piece marks; levels are derived from ground, maximum column top, and maximum double-tee top. The selected elevation shows grids along its horizontal axis (X for north/south, Y for east/west); grids along the viewing direction collapse edge-on.
+The current sheet has a plan looking down and one selected side elevation; north is the default. Grid lines in both views extend 4 paper mm beyond the model envelope and have circular name bubbles. Plan dimensions are based on grid coordinates, not concrete faces. Plan and visible elevation elements are labeled with piece marks; exact duplicate boxes share an `xN` label. Levels are derived from ground, maximum column top, and maximum double-tee top. The selected elevation shows grids along its horizontal axis (X for north/south, Y for east/west); grids along the viewing direction collapse edge-on.
 
 Canvas and SVG use the same command list. SVG declares 420 mm by 297 mm and a matching millimetre `viewBox`; print at actual size if the physical drawing scale matters. Canvas is a fit-to-screen preview. Grid extents and view anchors are currently fixed/input-driven rather than automatically fitted to arbitrary models. Annotation collision resolution is not general-purpose.
 

@@ -49,7 +49,7 @@ Additional clean samples are available in `data/fr-02.json` (one span with three
 | `grids.x`, `grids.y` | At least two named axes in each direction. Each `name` is unique per axis and each `at` is a finite coordinate in mm. |
 | `elements[].id` | Required unique element identifier. |
 | `elements[].type` | One of `column`, `beam`, `double_tee`. |
-| `elements[].mark` | Required piece mark, e.g. `C1`; shown in plan. A shared mark is not proof of fabrication equivalence. |
+| `elements[].mark` | Required piece mark, e.g. `C1`; shown in plan and on visible elevation elements. A shared mark is not proof of fabrication equivalence. |
 | `elements[].min`, `elements[].max` | Three finite mm coordinates `[x,y,z]`; each min component must be strictly smaller than its max component. |
 
 Extra JSON properties are ignored. Grid axes are sorted by coordinate for drawing. The user-uploaded JSON must follow the same contract.
@@ -76,7 +76,7 @@ The current projections use orthographic box bounds; `renderGA` does not perform
 - Named grid lines extend 4 paper mm beyond the model envelope in both views and end at circular bubbles containing each grid name. The elevation shows grids along its horizontal axis and level references; grids along the viewing direction collapse edge-on and are not drawn as separate elevation axes.
 - Plan chain dimensions between adjacent grid axes and overall grid size in both directions. Dimensions are in model mm.
 - Ground level, maximum column top, and maximum double-tee top. The top values are derived from supplied box bounds and printed in metres.
-- Piece marks on plan; title block with model id, “General arrangement”, scale, date, and sheet size.
+- Piece marks on plan and visible elevation elements; title block with model id, “General arrangement”, scale, date, and sheet size.
 - Text sizes are paper-space millimetres; principal annotation text is 2.5 mm high.
 - Some obscured box edges are dashed by a simple overlap heuristic. It is not a full CAD hidden-line algorithm.
 - SVG root dimensions, viewBox, stroke widths, and text sizes use physical mm units. Print at actual size / 100% if a paper sheet is required.

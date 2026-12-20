@@ -22,6 +22,7 @@ export function formProjectedElement(element, allElements, projection, viewId, l
   if (labelData) {
     props.labelPosition = labelData.position;
     props.label = labelData.text;
+    if (labelData.leader) props.labelLeader = labelData.leader;
   }
   
   return {

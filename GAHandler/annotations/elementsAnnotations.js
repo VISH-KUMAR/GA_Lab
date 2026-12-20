@@ -2,8 +2,8 @@ export function formElementsAnnotations(projectionResults) {
   const annotations = [];
   for (const result of projectionResults) {
     annotations.push(formViewTitle(result.view));
+    annotations.push(...formPieceMarks(result.elements));
     if (result.view.id === "top") {
-      annotations.push(...formPieceMarks(result.elements));
       annotations.push(...result.dimensions.map(formDimensionAnnotation));
       annotations.push({
         id: "top:dimensions-unit-note",
@@ -47,7 +47,8 @@ function formPieceMarks(elements) {
       height: 2.5,
       anchor: "middle",
       weight: "bold",
-      background: true
+      background: true,
+      ...(element.props.labelLeader ? { leader: element.props.labelLeader } : {})
     }
   }));
 }

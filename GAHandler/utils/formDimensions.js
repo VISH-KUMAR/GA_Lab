@@ -26,7 +26,7 @@ export function formDimensions(model, projection) {
       end: { x: xPositions[index + 1], y: xChainY },
       textPosition: { x: (xPositions[index] + xPositions[index + 1]) / 2, y: xChainY - 1.3 },
       value,
-      label: `${xGrids[index].name}-${xGrids[index + 1].name}  ${formatMm(value)}`
+      label: `${xGrids[index].name}-${xGrids[index + 1].name} ${formatMm(value)}`
     });
   }
 
@@ -56,7 +56,7 @@ export function formDimensions(model, projection) {
       end: { x: right, y: yPositions[index + 1] },
       textPosition: { x: right + 4.5, y: (yPositions[index] + yPositions[index + 1]) / 2 },
       value,
-      label: `${yGrids[index].name}-${yGrids[index + 1].name}  ${formatMm(value)}`
+      label: `${yGrids[index].name}-${yGrids[index + 1].name} ${formatMm(value)}`
     });
   }
 

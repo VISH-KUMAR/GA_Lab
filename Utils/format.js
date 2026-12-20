@@ -1,5 +1,5 @@
 export function formatMm(value) {
-  return Math.round(value).toLocaleString("en-US").replaceAll(",", " ");
+  return String(Math.round(value));
 }
 
 export function formatLevelMm(value) {

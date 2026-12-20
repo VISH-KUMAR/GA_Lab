@@ -53,6 +53,9 @@ test("GAObj contains page data, grids, annotations, and projected elements", () 
   assert.ok(plan.grids.length > 0);
   assert.ok(elevation.grids.length > 0);
   assert.ok(plan.annotations.some((annotation) => annotation.text === "DT1 x2"));
+  assert.ok(plan.annotations.some((annotation) =>
+    annotation.kind === "dimension" && annotation.text === "A-B 6000"
+  ));
   assert.ok([...plan.annotations, ...elevation.annotations].every((annotation) =>
     Object.values(annotation.props).filter((value) => typeof value === "number").every(Number.isFinite)
   ));
@@ -86,6 +89,17 @@ for (const side of ["north", "south", "east", "west"]) {
     assert.equal(selectedSection.views[0].id, side);
     assert.ok(selectedSection.grids.length > 0);
     assert.ok(selectedSection.elements.length > 0);
+    const elevationMarks = selectedSection.annotations.filter((annotation) => annotation.kind === "pieceMark");
+    assert.equal(elevationMarks.length, selectedSection.elements.length);
+    assert.ok(elevationMarks.every((annotation) =>
+      selectedSection.elements.some((element) =>
+        annotation.id === `${side}:${element.id}:piece-mark` &&
+        annotation.text === element.props.label &&
+        Number.isFinite(annotation.props.x) &&
+        Number.isFinite(annotation.props.y)
+      )
+    ));
+    assertSideMarksAvoidProjectionLines(selectedSection);
     assertGridLinesExtendPastModel(gaObj.topProjection, createProjection("top", model, page), model);
     assertGridLinesExtendPastModel(selectedSection, createProjection(side, model, page), model);
     for (const otherSide of ["north", "south", "east", "west"].filter((item) => item !== side)) {
@@ -148,7 +162,48 @@ for (const sampleName of ["fr-02.json", "fr-03.json"]) {
     assert.ok(gaObj.topProjection.elements.length > 0);
     assert.ok(gaObj.northSideProjection.grids.length > 0);
     assert.ok(gaObj.northSideProjection.elements.length > 0);
+    for (const side of ["north", "south", "east", "west"]) {
+      const sideGA = formGA(sample, result.warnings, new Date("2026-12-18T12:00:00.000Z"), side);
+      assertSideMarksAvoidProjectionLines(sideGA[`${side}SideProjection`]);
+    }
   });
+}
+
+function assertSideMarksAvoidProjectionLines(section) {
+  const marks = section.annotations.filter((annotation) => annotation.kind === "pieceMark");
+  const boxes = marks.map((annotation) => {
+    const width = Math.max(2.5 * 1.8, annotation.text.length * 2.5 * 0.58 + 1.4);
+    return {
+      annotation,
+      left: annotation.props.x - width / 2,
+      right: annotation.props.x + width / 2,
+      top: annotation.props.y - 2.5 * 0.76,
+      bottom: annotation.props.y + 2.5 * 0.39
+    };
+  });
+
+  for (const box of boxes) {
+    assert.ok(box.annotation.props.leader, `${box.annotation.text} has a leader`);
+    assert.ok(section.elements.every((element) => !overlapsRect(box, element.props)),
+      `${box.annotation.text} is outside projected elements`);
+    assert.ok(section.grids.every((grid) =>
+      grid.start.x <= box.left - 0.08 || grid.start.x >= box.right + 0.08
+    ), `${box.annotation.text} does not cover an elevation grid line`);
+  }
+
+  for (let index = 0; index < boxes.length; index += 1) {
+    for (let other = index + 1; other < boxes.length; other += 1) {
+      assert.ok(!overlapsRect(boxes[index], boxes[other]), "piece-mark annotations do not overlap");
+    }
+  }
+}
+
+function overlapsRect(a, b) {
+  const left = b.left ?? b.x;
+  const right = b.right ?? b.x + b.width;
+  const top = b.top ?? b.y;
+  const bottom = b.bottom ?? b.y + b.height;
+  return a.left < right && a.right > left && a.top < bottom && a.bottom > top;
 }
 
 test("SVG declares physical A3 dimensions and preserves dashed hidden lines", () => {
