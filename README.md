@@ -107,6 +107,7 @@ JSON ──> dataChecker ──> GAHandler ──> GAObj ──> renderGA
 - `Utils/`: common UI-independent primitives and formatting; `data/fr-01.json`: sample model; `tests/`: pipeline and checker tests.
 
 See [architecture.md](docs/architecture.md) for the `GAObj` shape, visibility rules, and module responsibilities.
+For a full contributor handoff, including current decisions from project discussions, see [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
 
 ## Known FR-01 data warnings
 
