@@ -34,7 +34,7 @@
         </div>
         <div class="drawing-footer">
           <span>01 / PLAN</span>
-          <span>02 / GRID 1 ELEVATION</span>
+          <span id="elevation-caption">02 / NORTH ELEVATION</span>
           <span>UNITS: mm</span>
         </div>
       </section>
@@ -48,11 +48,30 @@
 
         <section class="rail-section">
           <p class="eyebrow">INPUT MODEL</p>
+          <label class="control-label" for="sample-model">Sample testcase</label>
+          <select id="sample-model">
+            <option value="">Choose a sample model</option>
+            <option value="fr-01.json" selected>FR-01 · Drawing brief</option>
+            <option value="fr-02.json">FR-02 · Single span</option>
+            <option value="fr-03.json">FR-03 · Two-by-two bays</option>
+          </select>
           <label class="file-picker" for="model-file">
             <span class="file-icon">↥</span>
             <span><strong>Load model JSON</strong><small>Grids + element bounds in mm</small></span>
           </label>
           <input id="model-file" type="file" accept=".json,application/json">
+        </section>
+
+        <section class="rail-section">
+          <p class="eyebrow">ELEVATION VIEW</p>
+          <fieldset class="side-picker">
+            <legend>Choose one side</legend>
+            <label><input type="checkbox" name="elevation-side" value="north" checked><span>North</span></label>
+            <label><input type="checkbox" name="elevation-side" value="south"><span>South</span></label>
+            <label><input type="checkbox" name="elevation-side" value="east"><span>East</span></label>
+            <label><input type="checkbox" name="elevation-side" value="west"><span>West</span></label>
+          </fieldset>
+          <p class="micro-copy">The selected side replaces the elevation on the sheet.</p>
         </section>
 
         <section class="rail-section output">

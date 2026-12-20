@@ -6,7 +6,7 @@ The output is a general arrangement (GA): a drawing for locating pieces on site.
 
 ## Project status
 
-**Implemented:** JSON model upload, geometry validation, column/grid-centre, duplicate-box, and double-tee bearing warnings, plan and grid-1 elevation, grid bubbles, chain and overall dimensions, level labels, A3 title block, canvas preview, SVG download, and Node-based tests.
+**Implemented:** JSON model upload, selectable FR-01/02/03 sample models, geometry validation, column/grid-centre, duplicate-box, and double-tee bearing warnings, plan and selectable north/south/east/west elevation, grid bubbles, chain and overall dimensions, level labels, A3 title block, canvas preview, SVG download, and Node-based tests.
 
 **Not implemented yet:** raw ray casting, IFC parsing, rotated/non-box elements, automatic view fitting for arbitrary-size models, standards-compliant hidden-line removal, and guaranteed annotation collision resolution. The current input already represents the result of a geometry extraction step; it is not raw ray hit data.
 
@@ -19,7 +19,7 @@ npm test
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. Use **Load model JSON** to inspect another model, then **Download SVG** to export. Serve files over HTTP because the browser fetches the sample JSON as an ES module application. The exported SVG has physical dimensions of `420mm × 297mm` and a `viewBox` in the same millimetre coordinate system.
+Open `http://localhost:8000`. Choose a sample testcase from the dropdown or use **Load model JSON** to inspect another model. Select one elevation side; the plan remains and the selected elevation replaces the previous side view. Use **Download SVG** to export. Serve files over HTTP because the browser fetches the sample JSON as an ES module application. The exported SVG has physical dimensions of `420mm × 297mm` and a `viewBox` in the same millimetre coordinate system.
 
 ## Input contract
 
@@ -59,7 +59,7 @@ Extra JSON properties are ignored. Grid axes are sorted by coordinate for drawin
 1. **Read:** fetch the bundled model or parse a user-selected JSON file.
 2. **Validate:** reject missing identifiers, unsupported types, malformed bounds, and invalid grids; report drawable engineering/data warnings without changing input.
 3. **Project:** retain model coordinates in mm and map model mm to paper mm with `paper = model × 0.01` for 1:100.
-4. **Build `GAObj`:** page metadata plus projection-scoped grids, annotations, elements, and visibility lists. Plan and north elevation data stay in separate sections.
+4. **Build `GAObj`:** page metadata plus projection-scoped grids, annotations, elements, and visibility lists. Plan and the selected elevation stay in separate sections; `formGA` defaults to north when no side is supplied.
 5. **Render:** hand `GAObj` to `renderGA`, which paints its prepared data to Canvas or serializes it as SVG. It does not recalculate building geometry.
 
 View mappings:
@@ -72,8 +72,8 @@ The current projections use orthographic box bounds; `renderGA` does not perform
 ## Drawing output
 
 - One A3 landscape sheet (420 × 297 mm) at nominal 1:100.
-- Two views: plan looking down, elevation on grid 1 looking north.
-- X/Y grids with named circular bubbles in plan; X grids and level references in elevation. A Y grid axis collapses along the viewing direction in an X/Z orthographic elevation, so is not drawn as a separate elevation axis.
+- Two views: plan looking down and one selected orthographic elevation (north, south, east, or west).
+- X/Y grids with named circular bubbles in plan; the elevation shows grids along its horizontal axis and level references. Grids along the viewing direction collapse edge-on and are not drawn as separate elevation axes.
 - Plan chain dimensions between adjacent grid axes and overall grid size in both directions. Dimensions are in model mm.
 - Ground level, maximum column top, and maximum double-tee top. The top values are derived from supplied box bounds and printed in metres.
 - Piece marks on plan; title block with model id, “General arrangement”, scale, date, and sheet size.
@@ -103,7 +103,7 @@ JSON ──> dataChecker ──> GAHandler ──> GAObj ──> renderGA
 - `renderGA/draw/`: contains separate Canvas drawers for lines, rectangles, circles, text, and projected elements.
 - `renderGA/svg/index.js`: creates the SVG document and dispatches commands to kind-specific serializers.
 - `renderGA/svg/`: separate SVG serializers for lines, rectangles, circles, text, and projected elements.
-- `main.js`: coordinates file input, checking, representation building, rendering, and download.
+- `main.js`: coordinates sample selection and file input, elevation-side selection, checking, representation building, rendering, and download.
 - `Utils/`: common UI-independent primitives and formatting; `data/fr-01.json`: sample model; `tests/`: pipeline and checker tests.
 
 See [architecture.md](docs/architecture.md) for the `GAObj` shape, visibility rules, and module responsibilities.

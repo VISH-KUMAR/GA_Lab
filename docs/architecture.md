@@ -67,7 +67,7 @@ The project uses browser-native JavaScript ES modules. There is no TypeScript bu
     }}],
     views: [{ id, kind, projection, frame, visibleElementIds, nonVisibleElementIds }]
   },
-  northSideProjection: { grids: [], annotations: [], elements: [], views: [] }, // populated by formGA
+  northSideProjection: { grids: [], annotations: [], elements: [], views: [] }, // selected elevation; north by default
   southSideProjection: { grids: [], annotations: [], elements: [], views: [] },
   eastSideProjection: { grids: [], annotations: [], elements: [], views: [] },
   westSideProjection: { grids: [], annotations: [], elements: [], views: [] },
@@ -96,7 +96,7 @@ Each projection owns its own grids, annotations, projected elements, and views; 
 - `south.js`: X/Z plane, looking south from the high-Y side.
 - `east.js` and `west.js`: Y/Z plane from opposite X sides.
 
-`projection/utils/createProjection.js` shares coordinate transforms, paper-space bounds, and front/behind comparison. `topProjection/classifyElements.js` and `sideProjection/classifyElements.js` produce `{ visibleElements, nonVisibleElements }`. A fully occluded projected box is classified non-visible; partially occluded visible elements keep edge segments marked visible or hidden by `utils/elementEdges.js`. The active sheet currently creates a top plan and a north elevation. South/east/west projections are ready as projection definitions but are not placed as extra views on this initial A3 sheet.
+`projection/utils/createProjection.js` shares coordinate transforms, paper-space bounds, and front/behind comparison. `topProjection/classifyElements.js` and `sideProjection/classifyElements.js` produce `{ visibleElements, nonVisibleElements }`. A fully occluded projected box is classified non-visible; partially occluded visible elements keep edge segments marked visible or hidden by `utils/elementEdges.js`. The active sheet creates a top plan and exactly one selected elevation. The UI offers north, south, east, and west; `formGA` defaults to north, and the other side sections remain empty.
 
 `topProjection/index.js` and `sideProjection/index.js` turn visible model boxes into element records with paper-space geometry, source bounds, zero rotation, and projected edges. Both use the shared projection functions.
 

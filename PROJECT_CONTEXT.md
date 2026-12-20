@@ -58,13 +58,13 @@ The browser entry point is `index.html` -> `main.js`.
 
 ## GAObj and page-space conventions
 
-The root object contains `kind: "GAObj"`, `version`, `modelId`, paper `dimension`, `pageData`, and root `warnings`. Projection data is deliberately separated into `topProjection`, `northSideProjection`, `southSideProjection`, `eastSideProjection`, and `westSideProjection`. Each has its own `grids`, `annotations`, `elements`, and `views` arrays. The active sheet currently fills only the top and north sections; the other direction factories exist but are not laid out as additional views.
+The root object contains `kind: "GAObj"`, `version`, `modelId`, paper `dimension`, `pageData`, and root `warnings`. Projection data is deliberately separated into `topProjection`, `northSideProjection`, `southSideProjection`, `eastSideProjection`, and `westSideProjection`. Each has its own `grids`, `annotations`, `elements`, and `views` arrays. The active sheet fills the top section and exactly one side section, selected from north, south, east, or west. `formGA` defaults to north.
 
 Projected `x`, `y`, widths, heights, grid endpoints, and annotation positions are paper millimetres. `modelBounds`, grid coordinates, and depth remain model millimetres. Each view stores visible and non-visible element IDs. The renderer consumes the prepared GAObj; it should not recalculate model geometry.
 
-The current `pageHandler/index.js` configuration is A3 landscape (420 x 297 mm), scale 1:100, top origin `{ x: 62, y: 49 }`, and north origin `{ x: 62, y: 178 }`. The scale is passed into the title-block builder so the GAObj and UI scale labels stay aligned. Avoid separately hard-coding the scale label.
+The current `pageHandler/index.js` configuration is A3 landscape (420 x 297 mm), scale 1:100, top origin `{ x: 62, y: 49 }`, and shared elevation origin `{ x: 62, y: 178 }` (configured as north; other sides use the same anchor). The scale is passed into the title-block builder so the GAObj and UI scale labels stay aligned. Avoid separately hard-coding the scale label.
 
-`GAHandler/projection/utils/createProjection.js` chooses grid ranges on axes that have grids and otherwise falls back to the element bounds. It maps model coordinates to paper coordinates by dividing offsets by `page.scale`. Top uses X/Y with Z as depth; north uses X/Z with Y as depth. Paper Y increases down the sheet, so the vertical model coordinate is reversed. `renderGA/draw/index.js` then fits the entire A3 sheet to the Canvas viewport; changing drawing scale changes projection size relative to the sheet, not the screen size of the sheet itself. View origins are fixed, so larger scales can create overlaps or extend beyond the available layout.
+`GAHandler/projection/utils/createProjection.js` chooses grid ranges on axes that have grids and otherwise falls back to the element bounds. It maps model coordinates to paper coordinates by dividing offsets by `page.scale`. Top uses X/Y with Z as depth; north/south use X/Z with Y as depth; east/west use Y/Z with X as depth. Paper Y increases down the sheet, so the vertical model coordinate is reversed. `renderGA/draw/index.js` then fits the entire A3 sheet to the Canvas viewport; changing drawing scale changes projection size relative to the sheet, not the screen size of the sheet itself. View origins are fixed, so larger scales can create overlaps or extend beyond the available layout.
 
 ## Validation and visibility rules
 
@@ -81,7 +81,7 @@ FR-01 has three expected warnings: `DT-07` duplicates the bounds of `DT-02`; `DT
 
 ## Drawing and renderer behavior
 
-The current sheet has a plan looking down and an X/Z elevation looking north from grid 1. Plan dimensions are based on grid coordinates, not concrete faces. Plan labels use piece marks; levels are derived from ground, maximum column top, and maximum double-tee top. Y grids collapse edge-on in the north elevation, so that view shows X grids and levels.
+The current sheet has a plan looking down and one selected side elevation; north is the default. Plan dimensions are based on grid coordinates, not concrete faces. Plan labels use piece marks; levels are derived from ground, maximum column top, and maximum double-tee top. The selected elevation shows grids along its horizontal axis (X for north/south, Y for east/west); grids along the viewing direction collapse edge-on.
 
 Canvas and SVG use the same command list. SVG declares 420 mm by 297 mm and a matching millimetre `viewBox`; print at actual size if the physical drawing scale matters. Canvas is a fit-to-screen preview. Grid extents and view anchors are currently fixed/input-driven rather than automatically fitted to arbitrary models. Annotation collision resolution is not general-purpose.
 

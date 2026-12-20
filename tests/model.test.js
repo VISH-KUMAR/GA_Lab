@@ -69,6 +69,22 @@ test("elevation levels follow supplied column and double-tee bounds", () => {
   assert.ok(levels.some((level) => level.label === "+5.200  TOP OF DOUBLE TEE"));
 });
 
+for (const side of ["north", "south", "east", "west"]) {
+  test(`GAObj includes the ${side} elevation and excludes other side views`, () => {
+    const gaObj = formGA(model, [], new Date("2026-12-18T12:00:00.000Z"), side);
+    const selectedSection = gaObj[`${side}SideProjection`];
+
+    assert.equal(selectedSection.views.length, 1);
+    assert.equal(selectedSection.views[0].id, side);
+    assert.ok(selectedSection.grids.length > 0);
+    assert.ok(selectedSection.elements.length > 0);
+    for (const otherSide of ["north", "south", "east", "west"].filter((item) => item !== side)) {
+      assert.equal(gaObj[`${otherSide}SideProjection`].views.length, 0);
+      assert.equal(gaObj[`${otherSide}SideProjection`].elements.length, 0);
+    }
+  });
+}
+
 for (const sampleName of ["fr-02.json", "fr-03.json"]) {
   test(`${sampleName} validates and builds separate projection sections`, async () => {
     const sample = JSON.parse(await readFile(new URL(`../data/${sampleName}`, import.meta.url), "utf8"));

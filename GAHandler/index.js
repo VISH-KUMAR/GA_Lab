@@ -7,13 +7,13 @@ import { formTopProjection } from "./topProjection/index.js";
 import { formSideProjection } from "./sideProjection/index.js";
 import { getProjectionSectionKey } from "./utils/projectionSectionKey.js";
 
-export function formGA(model, warnings = [], date = new Date()) {
+export function formGA(model, warnings = [], date = new Date(), elevationSide = "north") {
   const page = createPage(model.id, date);
   const initial = formGAObj(model, warnings, date, page);
   
   const projections = [
     formTopProjection(model, page),
-    formSideProjection(model, page, "north")
+    formSideProjection(model, page, elevationSide)
   ];
   
   const projectionSections = Object.fromEntries(projections.map((result) => {
