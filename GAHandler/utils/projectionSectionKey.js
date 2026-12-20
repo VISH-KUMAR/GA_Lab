@@ -9,5 +9,6 @@ const PROJECTION_SECTION_KEYS = {
 export function getProjectionSectionKey(projectionId) {
   const sectionKey = PROJECTION_SECTION_KEYS[projectionId];
   if (!sectionKey) throw new Error(`Unsupported GAObj projection section "${projectionId}".`);
+  
   return sectionKey;
 }

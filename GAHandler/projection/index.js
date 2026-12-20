@@ -15,5 +15,6 @@ const projectionFactory = {
 export function createProjection(name, model, page) {
   const factory = projectionFactory[name];
   if (!factory) throw new Error(`Unsupported projection "${name}".`);
+  
   return factory(model, page);
 }

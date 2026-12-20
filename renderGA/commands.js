@@ -9,6 +9,7 @@ export function commandsFromGAObj(gaObj) {
   const projectionSections = getProjectionSections(gaObj);
 
   addPageCommands(commands, gaObj);
+
   for (const section of projectionSections) {
     for (const grid of section.grids) {
       commands.push(line(grid.start.x, grid.start.y, grid.end.x, grid.end.y, {
@@ -52,6 +53,7 @@ function addPageCommands(commands, gaObj) {
   const pageData = gaObj.pageData;
   const frame = pageData.frame;
   const titleBlock = pageData.titleBlock;
+
   commands.push(rect(frame.x, frame.y, frame.width, frame.height, { stroke: "#202b32", widthMm: 0.25 }));
   commands.push(rect(titleBlock.x, titleBlock.y, titleBlock.width, titleBlock.height, { stroke: "#202b32", widthMm: 0.22 }));
   commands.push(line(titleBlock.x, titleBlock.horizontalRules[0], titleBlock.x + titleBlock.width, titleBlock.horizontalRules[0], { widthMm: 0.18 }));
@@ -64,14 +66,17 @@ function addPageCommands(commands, gaObj) {
     pageData.model.heading.text,
     pageData.model.heading.props
   ));
+
   commands.push(text(
     pageData.model.subtitle.props.x,
     pageData.model.subtitle.props.y,
     pageData.model.subtitle.text,
     pageData.model.subtitle.props
   ));
+
   for (const key of ["heading", "id", "scale", "date", "sheet"]) {
     const field = pageData[key];
+
     commands.push(text(field.props.x, field.props.y, field.text, {
       height: field.props.height,
       weight: field.props.weight,
@@ -82,6 +87,7 @@ function addPageCommands(commands, gaObj) {
 
 function addAnnotationCommands(commands, annotation) {
   const props = annotation.props;
+
   if (annotation.kind === "gridBubble") {
     commands.push(circle(props.x, props.y, props.radius, { fill: "#ffffff", widthMm: 0.18 }));
     commands.push(text(props.x, props.y + 0.75, annotation.text, {
@@ -89,21 +95,27 @@ function addAnnotationCommands(commands, annotation) {
       anchor: "middle",
       weight: "bold"
     }));
+
     return;
   }
+
   if (annotation.kind === "dimension") {
     commands.push(line(props.start.x, props.start.y, props.end.x, props.end.y, { widthMm: 0.16 }));
+    
     for (const point of [props.start, props.end]) {
       commands.push(line(point.x - 1, point.y + 1, point.x + 1, point.y - 1, { widthMm: 0.16 }));
     }
+
     textTag(commands, props.x, props.y, annotation.text, props.height);
     return;
   }
+
   if (annotation.kind === "level") {
     commands.push(line(props.x - 2, props.y, props.x + 2, props.y, { widthMm: 0.16 }));
     commands.push(text(props.x - 2, props.y - 1, annotation.text, { height: props.height, anchor: "end" }));
     return;
   }
+
   if (props.background) textTag(commands, props.x, props.y, annotation.text, props.height);
   else commands.push(text(props.x, props.y, annotation.text, props));
 }

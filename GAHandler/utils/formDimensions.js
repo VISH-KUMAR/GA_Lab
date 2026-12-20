@@ -3,15 +3,20 @@ import { formatMm } from "../../Utils/format.js";
 export function formDimensions(model, projection) {
   const xGrids = [...model.grids.x].sort((a, b) => a.at - b.at);
   const yGrids = [...model.grids.y].sort((a, b) => a.at - b.at);
+
   const { horizontal, vertical } = projection.gridBounds;
+  
   const dimensions = [];
+  
   const bottom = projection.y(vertical.min);
+  
   const xChainY = bottom + 9;
   const xOverallY = bottom + 16;
   const xPositions = xGrids.map((grid) => projection.x(grid.at));
 
   for (let index = 0; index < xGrids.length - 1; index += 1) {
     const value = xGrids[index + 1].at - xGrids[index].at;
+    
     dimensions.push({
       id: `${projection.id}:dim:x:${xGrids[index].name}-${xGrids[index + 1].name}`,
       viewId: projection.id,
@@ -24,6 +29,7 @@ export function formDimensions(model, projection) {
       label: `${xGrids[index].name}-${xGrids[index + 1].name}  ${formatMm(value)}`
     });
   }
+
   dimensions.push({
     id: `${projection.id}:dim:x:overall`,
     viewId: projection.id,
@@ -40,6 +46,7 @@ export function formDimensions(model, projection) {
   const yPositions = yGrids.map((grid) => projection.y(grid.at));
   for (let index = 0; index < yGrids.length - 1; index += 1) {
     const value = yGrids[index + 1].at - yGrids[index].at;
+    
     dimensions.push({
       id: `${projection.id}:dim:y:${yGrids[index].name}-${yGrids[index + 1].name}`,
       viewId: projection.id,
@@ -52,8 +59,10 @@ export function formDimensions(model, projection) {
       label: `${yGrids[index].name}-${yGrids[index + 1].name}  ${formatMm(value)}`
     });
   }
+
   const totalY = yGrids.at(-1).at - yGrids[0].at;
   const overallX = right + 25;
+  
   dimensions.push({
     id: `${projection.id}:dim:y:overall`,
     viewId: projection.id,
@@ -65,5 +74,6 @@ export function formDimensions(model, projection) {
     value: totalY,
     label: formatMm(totalY)
   });
+  
   return dimensions;
 }

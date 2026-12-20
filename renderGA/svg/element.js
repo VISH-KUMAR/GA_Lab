@@ -4,9 +4,11 @@ import { formatNumber } from "./utils.js";
 export function renderElement(element) {
   const angle = element.rotation?.angle ?? 0;
   const pivot = element.rotation?.pivot ?? { x: 0, y: 0 };
+  
   const transform = angle
     ? ` transform="rotate(${formatNumber(angle)} ${formatNumber(pivot.x)} ${formatNumber(pivot.y)})"`
     : "";
+
   const edges = element.edges.map((edge) => renderLine({
     kind: "line",
     x1: edge.start.x,

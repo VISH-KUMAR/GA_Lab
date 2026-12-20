@@ -4,6 +4,8 @@ const PAGE_SIZES = {
 
 export function getPageSize(name = "A3") {
   const size = PAGE_SIZES[name];
+  
   if (!size) throw new Error(`Unsupported paper size: ${name}.`);
+
   return { name, ...size };
 }

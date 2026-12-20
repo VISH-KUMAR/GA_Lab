@@ -21,13 +21,13 @@ export function toSvg(gaObj) {
   const scale = gaObj.pageData.scale.text.replace("1:", "");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${width}mm" height="${height}mm" viewBox="0 0 ${width} ${height}">
-  <title>${escapeXml(gaObj.pageData.heading.text)} — ${escapeXml(gaObj.modelId)}</title>
-  <desc>Orthographic general arrangement; dimensions are millimetres on paper at 1:${scale}.</desc>
-  <rect width="${width}" height="${height}" fill="#ffffff"/>
-  ${body}
-</svg>
-`;
+  <svg xmlns="http://www.w3.org/2000/svg" width="${width}mm" height="${height}mm" viewBox="0 0 ${width} ${height}">
+    <title>${escapeXml(gaObj.pageData.heading.text)} — ${escapeXml(gaObj.modelId)}</title>
+    <desc>Orthographic general arrangement; dimensions are millimetres on paper at 1:${scale}.</desc>
+    <rect width="${width}" height="${height}" fill="#ffffff"/>
+    ${body}
+  </svg>
+  `;
 }
 
 function renderCommand(command) {

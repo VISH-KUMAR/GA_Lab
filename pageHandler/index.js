@@ -6,6 +6,7 @@ import { orientSize, resolveOrientation } from "./orientation.js";
 export function createPage(modelId, date = new Date()) {
   const orientation = resolveOrientation("landscape");
   const size = orientSize(getPageSize("A3"), orientation);
+  
   const scale = 100;
   const titleBlock = createTitleBlock(modelId, date, scale);
   const margins = getPageMargins();
