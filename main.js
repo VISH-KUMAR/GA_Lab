@@ -1,6 +1,7 @@
-import { validateModel } from "./src/dataChecker.js";
-import { createDrawing, renderCanvas } from "./src/drawing.js";
-import { drawingToSvg } from "./src/svg.js";
+import { validateModel } from "./dataChecker/index.js";
+import { createDrawing } from "./renderer/index.js";
+import { renderCanvas } from "./renderer/draw.js";
+import { drawingToSvg } from "./renderer/svg.js";
 
 const canvas = document.querySelector("#drawing-canvas");
 const fileInput = document.querySelector("#file-input");

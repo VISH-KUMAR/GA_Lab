@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { validateModel } from "../src/dataChecker.js";
-import { createDrawing } from "../src/drawing.js";
-import { drawingToSvg } from "../src/svg.js";
+import { validateModel } from "../dataChecker/index.js";
+import { createDrawing } from "../renderer/index.js";
+import { drawingToSvg } from "../renderer/svg.js";
 
 const sample = JSON.parse(await readFile(new URL("../data/fr-01.json", import.meta.url), "utf8"));
 
