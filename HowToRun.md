@@ -23,6 +23,6 @@ Serve the project over HTTP rather than opening `index.html` directly; the app f
 
 If port `8010` is already in use, choose another port in the command and use that port in the browser URL.
 
---------
+---- OR ----
 
-index.html -> open with live server extension in VS Code
+index.html -> open with live server extension in Editor Code

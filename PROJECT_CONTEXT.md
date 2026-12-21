@@ -4,10 +4,8 @@ This is the handoff document for a new contributor or assistant session. Read th
 
 ## Active workspace and scope
 
-- The active project is `/Users/vicky/vApps/GA_Lab`.
-- Do not edit the sibling `/Users/vicky/vApps/GA` project. The user explicitly moved this work to `GA_Lab`.
 - `inputs/architecture.md` is an early proposal and describes a TypeScript/viewHandler/renderer layout that is not the current implementation. The current code is browser-native JavaScript ES modules.
-- `inputs/DrawingRules.md` contains the drawing brief. `QA.md` records the approach, assumptions, FR-01 findings, and future considerations.
+- `inputs/DrawingRules.md` contains the drawing brief. 
 
 ## Purpose and current limits
 
